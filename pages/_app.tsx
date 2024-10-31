@@ -11,16 +11,16 @@ export default function App({ Component, pageProps }: AppProps) {
   return( 
     <WagmiProvider config={rainbowKitConfig}>
       <QueryClientProvider client={queryClient}>
-    <RainbowKitProvider theme={darkTheme({
-      accentColor: '#6b7280',
-      accentColorForeground: 'white',
-      borderRadius: 'small',
-      fontStack: 'system',
-      overlayBlur: 'small',
-    })}
-    modalSize="compact">
-  <Component {...pageProps} />
-  </RainbowKitProvider>
-  </QueryClientProvider>
-  </WagmiProvider>);
+        <RainbowKitProvider theme={darkTheme({
+          accentColor: '#15fe86',
+          accentColorForeground: 'black',
+          borderRadius: 'small',
+          fontStack: 'system',
+          overlayBlur: 'small',
+        })}
+        modalSize="compact">
+         <Component {...pageProps} />
+        </RainbowKitProvider>
+      </QueryClientProvider>
+    </WagmiProvider>);
 }
