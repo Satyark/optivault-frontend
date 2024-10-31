@@ -32,7 +32,7 @@ const Hero = () => {
        {/* Stats */}
         <div className="mt-16 grid grid-cols-3 space-x-4">
             {stats.map((stat, index)=>(
-               <div className="border border-gray-400 bg-opacity-25 w-auto md:w-100 py-2 pl-2">
+               <div key={index} className="border border-gray-400 bg-opacity-25 w-auto md:w-100 py-2 pl-2">
                <p className="text-gray-500 text-sm">{stat.name}</p>
                <p className="text-[20px] font-semibold">{stat.value}</p>
              </div>

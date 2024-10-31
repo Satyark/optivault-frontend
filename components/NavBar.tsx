@@ -9,7 +9,7 @@ const NavBar = () => {
         <div className='flex justify-center items-center text-gray-500 gap-3'>
             <Image src='/MahaDAO.svg' alt='/' width={32} height={32} className=''/>
             {options.map((option, index)=>(
-              <p className='hidden md:block hover:cursor-pointer'>
+              <p key={index} className='hidden md:block hover:cursor-pointer'>
                 {option}
                 </p>
             ))}
