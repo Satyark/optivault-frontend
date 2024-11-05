@@ -1,4 +1,3 @@
-'use client';
 import React, { useEffect, useState } from 'react'
 import { FlipWords } from './ui/FlipWords'
 import { AnimatedModalDemo } from './Modal';
@@ -33,9 +32,6 @@ const Hero = () => {
         {/* Button */}
         <p className="mt-5 text-gray-500 text-xl -mb-6 md:-mb-6">Deposit to start earning $DRV</p>
         {isMounted &&(<AnimatedModalDemo/>)}
-        {/* <button className="bg-[#15fe86] text-black font-semibold px-8 py-3 transition duration-300 hover:bg-gray-500 hover:text-[#15fe86] text-sm">
-          DEPOSIT NOW
-        </button> */}
 
        {/* Stats */}
         <div className="mt-16 grid grid-cols-3 space-x-4">

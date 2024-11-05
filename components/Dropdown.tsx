@@ -1,10 +1,12 @@
 "use client";
 
+import { Chain } from '@/data/tokenData';
 import Image from 'next/image';
 import React, { useState, useEffect, useRef } from 'react';
 
-const Dropdown = ({title}: {title:string}) => {
+const Dropdown = ({chains}: {chains: Chain[]}) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedChain, setSelectedChain] = useState<Chain | null>(null);
   const dropdownRef = useRef<HTMLInputElement>(null); // Create a ref for the dropdown container
 
   const toggleDropdown = () => {
@@ -18,7 +20,12 @@ const Dropdown = ({title}: {title:string}) => {
     }
   };
   
+  const handleChain =(chain: Chain)=>{
+    setSelectedChain(chain);
+    setIsOpen(false);
+  }
   
+  const displayName = selectedChain? selectedChain.name: chains[0].name;
 
   useEffect(() => {
     // Add event listener for clicks outside of the dropdown
@@ -41,8 +48,10 @@ const Dropdown = ({title}: {title:string}) => {
         onClick={toggleDropdown}
       >
         <span className='flex justify-center items-center gap-2'>
-        <Image src='/MahaDAO.svg' alt='/' width={20} height={20} className=''/>
-        {title}
+          {selectedChain? (
+            <Image src={selectedChain.logo} alt='/' width={20} height={20} className=''/>
+          ): <Image src={chains[0].logo} alt='/' width={20} height={20} className=''/>}
+        {displayName}
         </span>
         <svg
           className="-mr-1 ml-2 h-5 w-5"
@@ -68,20 +77,36 @@ const Dropdown = ({title}: {title:string}) => {
           aria-labelledby="options-menu"
         >
           <div className="py-1" role="none">
-            <a
-              href="#"
-              className="block px-4 py-2 text-sm text-white hover:border"
-              role="menuitem"
-            >
-              Option 1
-            </a>
-            <a
-              href="#"
-              className="block px-4 py-2 text-sm text-white hover:border"
-              role="menuitem"
-            >
-              Option 2
-            </a>
+          {chains?.map((chain) => (
+              <button
+                key={chain.name}
+                className="flex justify-between items-center gap-2 w-full px-4 py-2 text-sm text-white hover:border hover:bg-gray-700"
+                role="menuitem"
+                onClick={() => handleChain(chain)}
+              >
+                <span className='flex gap-2'>
+                <Image src={chain.logo} alt={chain.name} width={20} height={20} />
+                {chain.name}
+                </span>
+                {chain.name == displayName ? (
+                  <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className=''
+                  width="24"
+                  height="24"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M20.285 5.707a1 1 0 0 1 0 1.414l-10 10a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L9.5 14.086l9.293-9.293a1 1 0 0 1 1.492 1.414z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                ) : null}
+                
+              </button>
+            ))}
           </div>
         </div>
       )}

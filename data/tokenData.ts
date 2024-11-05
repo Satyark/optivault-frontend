@@ -1,7 +1,30 @@
- const tokens = [
+export interface Chain {
+    name: string;
+    symbol: string;
+    logo: string;
+  }
+export const chains: Chain[] = [
     {
-        name: "ETHEREUM",
-        symbol:"ETH",
-        logo:'https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628'
+        name: "POLYGON",
+        symbol:"POL",
+        logo:'/MahaDAO.svg'
+    },
+    {
+        name: "ARBITRUM",
+        symbol:"POL",
+        logo:'/MahaDAO.svg'
     }
  ]
+
+export const tokens: Chain[] = [
+    {
+        name: 'USDC',
+        symbol: '/',
+        logo:'/MahaDAO.svg'
+    },
+    {
+        name: 'USDT',
+        symbol: '/',
+        logo:'/MahaDAO.svg'
+    }
+]
