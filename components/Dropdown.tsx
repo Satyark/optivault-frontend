@@ -41,7 +41,7 @@ const Dropdown = ({chains}: {chains: Chain[]}) => {
       {/* Dropdown Button */}
       <button
         type="button"
-        className="flex justify-between w-full px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none hover:border"
+        className="flex justify-between w-full px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none"
         id="options-menu"
         aria-expanded={isOpen}
         aria-haspopup="true"
@@ -80,7 +80,7 @@ const Dropdown = ({chains}: {chains: Chain[]}) => {
           {chains?.map((chain) => (
               <button
                 key={chain.name}
-                className="flex justify-between items-center gap-2 w-full px-4 py-2 text-sm text-white hover:border hover:bg-gray-700"
+                className="flex justify-between items-center gap-2 w-full px-4 py-2 text-sm text-white hover:bg-gray-700"
                 role="menuitem"
                 onClick={() => handleChain(chain)}
               >
