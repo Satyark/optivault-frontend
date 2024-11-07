@@ -1,13 +1,19 @@
 "use client";
 
 import { Chain } from '@/data/tokenData';
+import { useTokenStore } from '@/stores/tokenNetworkStore';
 import Image from 'next/image';
 import React, { useState, useEffect, useRef } from 'react';
 
-const Dropdown = ({chains}: {chains: Chain[]}) => {
+type Token = 'usdc' | 'usdt';
+type Network = 'arbitrum' | 'polygon';
+
+const Dropdown = ({chains, isNetwork}: {chains: Chain[], isNetwork?: boolean }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedChain, setSelectedChain] = useState<Chain | null>(null);
   const dropdownRef = useRef<HTMLInputElement>(null); // Create a ref for the dropdown container
+
+  const { setSelectedNetwork, setSelectedToken } = useTokenStore();
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -22,6 +28,11 @@ const Dropdown = ({chains}: {chains: Chain[]}) => {
   
   const handleChain =(chain: Chain)=>{
     setSelectedChain(chain);
+    if (isNetwork) {
+      setSelectedNetwork(chain.name.toLowerCase() as Network);  // update network in Zustand
+    } else {
+      setSelectedToken(chain.name.toLowerCase() as Token);      // update token in Zustand
+    }
     setIsOpen(false);
   }
   
@@ -41,7 +52,7 @@ const Dropdown = ({chains}: {chains: Chain[]}) => {
       {/* Dropdown Button */}
       <button
         type="button"
-        className="flex justify-between w-full px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none"
+        className="flex justify-between w-full px-4 py-2 bg-gray-600 text-[14px] font-manrope text-white focus:outline-none"
         id="options-menu"
         aria-expanded={isOpen}
         aria-haspopup="true"

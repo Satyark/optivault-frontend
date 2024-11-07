@@ -102,7 +102,7 @@ export const ModalBody = ({
           <motion.div
             ref={modalRef}
             className={cn(
-              "min-h-[50%] max-h-full md:max-w-[30%] bg-black dark:bg-neutral-950 border border-gray-700 dark:border-neutral-800 relative z-50 flex flex-col flex-1 overflow-hidden",
+              "min-h-[50%] max-h-full sm:max-w-[50%] md:max-w-[50%] lg:max-w-[30%] bg-black dark:bg-neutral-950 border border-gray-700 dark:border-neutral-800 relative z-50 flex flex-col flex-1 overflow-hidden",
               className
             )}
             initial={{

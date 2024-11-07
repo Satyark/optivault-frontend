@@ -12,13 +12,15 @@ import Tooltip from "./Tooltip";
 import { useAccount, useBalance } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { chains, tokens } from "@/data/tokenData";
+import { useTokenBalance } from "@/hooks/useTokenBalance";
+import { useTokenStore } from "@/stores/tokenNetworkStore";
 
 export function AnimatedModalDemo() {
   const {address,isConnected} = useAccount();
-  const {data:balance, isLoading, error} = useBalance({
-    address,
-    // watch:true
-  })
+  const { selectedNetwork, selectedToken } = useTokenStore();
+
+  const { balance} = useTokenBalance(selectedNetwork, selectedToken);
+
 
   return (
     <div className="flex items-center justify-start">
@@ -33,7 +35,7 @@ export function AnimatedModalDemo() {
                 <h3 className="text-[24px]">Deposit</h3>
                 <span className="mt-8">
                   <p className="text-[14px]">Network</p>
-                  <Dropdown chains={chains}/>
+                  <Dropdown chains={chains} isNetwork={true}/>
                 </span>
                 <span className="my-6">
                   <p className="text-[14px]">Token</p>
@@ -42,18 +44,21 @@ export function AnimatedModalDemo() {
                 <span className="my-6">
                   <span className="flex justify-between items-center">
                   <p className="text-[14px]">Amount</p>
-                  <p className="text-[14px]">Available: {balance?.formatted} {isConnected?  balance?.symbol: "0"}</p>
+                  <p className="text-[10px] md:text-[14px]">
+                  {/* Available: {isLoading ? 'Loading...' : `${balance} ${selectedToken.toUpperCase()}`} */}
+                    Available: {isConnected?  `${balance} ${selectedToken.toUpperCase()}`: "0"}
+                    </p>
                   </span>
                   <input type="text" className="flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none hover:border" placeholder="0 USDC"/>
                 </span>
-                <span className="flex justify-between items-center">
+                {/* <span className="flex justify-between items-center">
                   <Tooltip content="Derive allows you to pay network fees in the deposit token so that you don't need to fund your wallet with gas (ETH).">
                   <p className="text-[14px] underline cursor-pointer">Fee Token</p>
                   </Tooltip>
-                  <p className="text-[14px]">USDC/ETH</p>
-                </span>
-                <span className="flex justify-between items-center mt-4">
-                  <p className="text-[14px]">Network</p>
+                  <p className="text-[14px]">USDC/USDT</p>
+                </span> */}
+                <span className="flex justify-between items-center mt-2">
+                  <p className="text-[14px]">Network Fee</p>
                   <p className="text-[14px]">...</p>
                   </span>
           </ModalContent>
