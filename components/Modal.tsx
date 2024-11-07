@@ -9,17 +9,20 @@ import {
 } from "./ui/AnimatedModal";
 import Dropdown from "./Dropdown";
 import Tooltip from "./Tooltip";
-import { useAccount, useBalance } from "wagmi";
+import { useAccount } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { chains, tokens } from "@/data/tokenData";
 import { useTokenBalance } from "@/hooks/useTokenBalance";
 import { useTokenStore } from "@/stores/tokenNetworkStore";
+import Image from "next/image";
 
 export function AnimatedModalDemo() {
-  const {address,isConnected} = useAccount();
+  const {isConnected} = useAccount();
   const { selectedNetwork, selectedToken } = useTokenStore();
 
   const { balance} = useTokenBalance(selectedNetwork, selectedToken);
+
+  const networkFee = 0.0017;
 
 
   return (
@@ -36,10 +39,28 @@ export function AnimatedModalDemo() {
                 <span className="mt-8">
                   <p className="text-[14px]">Network</p>
                   <Dropdown chains={chains} isNetwork={true}/>
+                  <span className="flex justify-start items-center gap-2">
+                  {chains.map((chain)=>(<button className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] font-manrope text-white focus:outline-none mt-2"
+                  >
+                  <span className='flex gap-1 items-center'>
+                  <Image src={chain.logo} alt={chain.name} width={12} height={12} />
+                  {chain.name}
+                  </span>
+                </button>))}
+                </span>
                 </span>
                 <span className="my-6">
                   <p className="text-[14px]">Token</p>
                   <Dropdown chains={tokens}/>
+                  <span className="flex justify-start items-center gap-2">
+                  {tokens.map((token)=>(<button className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] font-manrope text-white focus:outline-none mt-2"
+                  >
+                  <span className='flex gap-1 items-center'>
+                  <Image src={token.logo} alt={token.name} width={12} height={12} />
+                  {token.name}
+                  </span>
+                </button>))}
+                </span>
                 </span>
                 <span className="my-6">
                   <span className="flex justify-between items-center">
@@ -59,14 +80,15 @@ export function AnimatedModalDemo() {
                 </span> */}
                 <span className="flex justify-between items-center mt-2">
                   <p className="text-[14px]">Network Fee</p>
-                  <p className="text-[14px]">...</p>
+                  <p className="text-[14px]">{networkFee}</p>
                   </span>
           </ModalContent>
           <ModalFooter className="gap-4 text-[14px]">
             {!isConnected && (<ConnectButton/>)}
-            {isConnected &&(<button className="flex justify-center w-full px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none hover:border"
+            {isConnected &&(<button className="flex justify-center w-full px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none"
+            disabled={networkFee > Number(balance)}
               >
-              Enter Amount
+              {networkFee > Number(balance) ? "Insufficient balance": "Deposit"}
             </button>) }
           </ModalFooter>
         </ModalBody>

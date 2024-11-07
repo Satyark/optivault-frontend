@@ -1,19 +1,17 @@
 "use client";
 
 import { Chain } from '@/data/tokenData';
-import { useTokenStore } from '@/stores/tokenNetworkStore';
+import { Network, Token, useTokenStore } from '@/stores/tokenNetworkStore';
 import Image from 'next/image';
 import React, { useState, useEffect, useRef } from 'react';
 
-type Token = 'usdc' | 'usdt';
-type Network = 'arbitrum' | 'polygon';
 
 const Dropdown = ({chains, isNetwork}: {chains: Chain[], isNetwork?: boolean }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedChain, setSelectedChain] = useState<Chain | null>(null);
   const dropdownRef = useRef<HTMLInputElement>(null); // Create a ref for the dropdown container
 
-  const { setSelectedNetwork, setSelectedToken } = useTokenStore();
+  const {setSelectedNetwork, setSelectedToken } = useTokenStore();
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -35,7 +33,11 @@ const Dropdown = ({chains, isNetwork}: {chains: Chain[], isNetwork?: boolean }) 
     }
     setIsOpen(false);
   }
-  
+//   useEffect(()=>{
+//     setDisplayName(selectedChain? selectedChain.name: chains[0].name);
+//   },[])
+//  console.log("--->", displayName);
+ 
   const displayName = selectedChain? selectedChain.name: chains[0].name;
 
   useEffect(() => {
