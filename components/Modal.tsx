@@ -40,7 +40,7 @@ export function AnimatedModalDemo() {
                   <p className="text-[14px]">Network</p>
                   <Dropdown chains={chains} isNetwork={true}/>
                   <span className="flex justify-start items-center gap-2">
-                  {chains.map((chain)=>(<button className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] font-manrope text-white focus:outline-none mt-2"
+                  {chains.map((chain)=>(<button key={chain.name} className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] font-manrope text-white focus:outline-none mt-2"
                   >
                   <span className='flex gap-1 items-center'>
                   <Image src={chain.logo} alt={chain.name} width={12} height={12} />
@@ -53,7 +53,7 @@ export function AnimatedModalDemo() {
                   <p className="text-[14px]">Token</p>
                   <Dropdown chains={tokens}/>
                   <span className="flex justify-start items-center gap-2">
-                  {tokens.map((token)=>(<button className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] font-manrope text-white focus:outline-none mt-2"
+                  {tokens.map((token)=>(<button key={token.name} className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] font-manrope text-white focus:outline-none mt-2"
                   >
                   <span className='flex gap-1 items-center'>
                   <Image src={token.logo} alt={token.name} width={12} height={12} />
