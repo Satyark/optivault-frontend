@@ -6,11 +6,9 @@ import Image from 'next/image';
 import React, { useState, useEffect, useRef } from 'react';
 
 
-const Dropdown = ({chains, isNetwork}: {chains: Chain[], isNetwork?: boolean }) => {
+const Dropdown = ({chains, isNetwork,value, setValue}: {chains: Chain[], isNetwork?: boolean,value:Chain, setValue: (chain: Chain) => void }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedChain, setSelectedChain] = useState<Chain | null>(null);
   const dropdownRef = useRef<HTMLInputElement>(null); // Create a ref for the dropdown container
-
   const {setSelectedNetwork, setSelectedToken } = useTokenStore();
 
   const toggleDropdown = () => {
@@ -25,7 +23,7 @@ const Dropdown = ({chains, isNetwork}: {chains: Chain[], isNetwork?: boolean }) 
   };
   
   const handleChain =(chain: Chain)=>{
-    setSelectedChain(chain);
+    setValue(chain);
     if (isNetwork) {
       setSelectedNetwork(chain.name.toLowerCase() as Network);  // update network in Zustand
     } else {
@@ -33,12 +31,8 @@ const Dropdown = ({chains, isNetwork}: {chains: Chain[], isNetwork?: boolean }) 
     }
     setIsOpen(false);
   }
-//   useEffect(()=>{
-//     setDisplayName(selectedChain? selectedChain.name: chains[0].name);
-//   },[])
-//  console.log("--->", displayName);
- 
-  const displayName = selectedChain? selectedChain.name: chains[0].name;
+  
+  const displayName = value? value.name: chains[0].name;
 
   useEffect(() => {
     // Add event listener for clicks outside of the dropdown
@@ -48,7 +42,7 @@ const Dropdown = ({chains, isNetwork}: {chains: Chain[], isNetwork?: boolean }) 
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
-
+  
   return (
     <div className="relative text-start mt-2" ref={dropdownRef}>
       {/* Dropdown Button */}
@@ -61,8 +55,8 @@ const Dropdown = ({chains, isNetwork}: {chains: Chain[], isNetwork?: boolean }) 
         onClick={toggleDropdown}
       >
         <span className='flex justify-center items-center gap-2'>
-          {selectedChain? (
-            <Image src={selectedChain.logo} alt='/' width={20} height={20} className=''/>
+          {value? (
+            <Image src={value.logo} alt='/' width={20} height={20} className=''/>
           ): <Image src={chains[0].logo} alt='/' width={20} height={20} className=''/>}
         {displayName}
         </span>
