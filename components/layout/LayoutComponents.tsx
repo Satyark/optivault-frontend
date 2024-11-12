@@ -19,7 +19,7 @@ const LayoutComponents = ({ children }: PropsWithChildren) => {
   </div>
 
   {/* Main Content - Pushes content below the Navbar */}
-  <div className="flex-grow pt-16 pb-16 flex items-center justify-center w-full">
+  <div className="flex-grow flex-col pt-16 pb-16 flex items-center justify-center w-full">
     {children}
   </div>
 
