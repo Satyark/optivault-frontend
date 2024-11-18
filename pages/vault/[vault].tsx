@@ -24,7 +24,7 @@ const VaultPage: React.FC = () => {
         ←
         </button>
       {topButtons.map((topButton,i)=>(
-        <Tooltip title={topButton} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
+        <Tooltip key={i} title={topButton} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
         <span
         key={i}
         className={`flex w-fit p-2 text-[14px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 ${topButton=='<' ? 'hover:cursor-pointer' : 'hover:cursor-help'}`}

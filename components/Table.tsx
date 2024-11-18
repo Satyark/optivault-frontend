@@ -63,7 +63,7 @@ const VaultTable: React.FC = () => {
               <td className="p-4">
                 <div className="flex flex-col space-y-1 max-w-[200px ">
                   {item.strategy.map((strat, i) => (
-                    <Tooltip title={strat} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
+                    <Tooltip key={i} title={strat} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
                     <span
                       key={i}
                       className="flex w-fit p-1 text-[10px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 hover:cursor-help"
