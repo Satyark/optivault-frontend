@@ -1,9 +1,12 @@
 import React from 'react';
 import Image from 'next/image';
 import { vaultData } from '@/data/tokenData';
+import Link from 'next/link';
+import Tooltip from './Tooltip';
 
 
 const VaultTable: React.FC = () => {
+  const arrow ='>';
   return (
     <div className="overflow-x-auto">
       <table className="min-w-full text-white rounded-lg ">
@@ -13,6 +16,7 @@ const VaultTable: React.FC = () => {
             <th className="px-4">TVL</th>
             <th className="px-4">APY</th>
             <th className="px-4">Strategy</th>
+            <th className="px-4"></th>
           </tr>
         </thead>
         <tbody>
@@ -59,14 +63,22 @@ const VaultTable: React.FC = () => {
               <td className="p-4">
                 <div className="flex flex-col space-y-1 max-w-[200px ">
                   {item.strategy.map((strat, i) => (
+                    <Tooltip title={strat} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
                     <span
                       key={i}
-                      className="flex w-fit p-1 text-[10px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70"
+                      className="flex w-fit p-1 text-[10px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 hover:cursor-help"
                     >
                       {strat}
                     </span>
+                    </Tooltip>
                   ))}
                 </div>
+              </td>
+
+              <td className='py-4 pl-4 hover:cursor-pointer'>
+              <Link href={`/vault/${encodeURIComponent(item.vault)}`}>
+                  {arrow}
+                </Link>
               </td>
             </tr>
           ))}

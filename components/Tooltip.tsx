@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 
 interface TooltipProps {
   content: string;
+  title: string;
   children: React.ReactNode;
 }
 
-const Tooltip: React.FC<TooltipProps> = ({ content, children }) => {
+const Tooltip: React.FC<TooltipProps> = ({ content, children, title }) => {
   const [showTooltip, setShowTooltip] = useState(false);
 
   return (
@@ -16,8 +17,8 @@ const Tooltip: React.FC<TooltipProps> = ({ content, children }) => {
     >
       {children}
       {showTooltip && (
-        <div className="absolute bottom-full mb-2 w-64 p-3 bg-gray-600 border text-white text-[12px] shadow-lg z-10">
-          <h3 className="font-semibold mb-1">Fee Token</h3>
+        <div className="absolute bottom-full w-64 p-3 border border-gray-700 border-opacity-70 bg-neutral-950 text-white text-[12px] shadow-lg z-30">
+          <h3 className="font-semibold mb-1">{title}</h3>
           <p>{content}</p>
         </div>
       )}

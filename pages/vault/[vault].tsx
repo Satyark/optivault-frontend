@@ -1,0 +1,62 @@
+import LayoutComponents from '@/components/layout/LayoutComponents';
+import Tooltip from '@/components/Tooltip';
+import { useRouter } from 'next/router';
+import React from 'react';
+
+const VaultPage: React.FC = () => {
+  const router = useRouter();
+  const { vault } = router.query;
+  const topButtons = ["LIVE", "BULLISH ETH", "PRINCIPAL PROTECTED"];
+  const stats = [
+    {name: 'TVL', value:'$11,028,493'},
+    {name: 'Total Deposited', value:'9,797,238.3 sUSDe'} ];
+
+    const handleBack = () => {
+      router.back();
+    };
+
+  return (
+    <LayoutComponents>
+     
+    <div className='w-full flex flex-col justify-center items-start py-[70px] pl-[20px] md:pl-[120px] border-b border-gray-700 border-opacity-70 font-semibold'>
+      <div className='flex gap-3 mb-10'>
+        <button className="flex w-fit p-2 text-[14px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 hover:cursor-pointer" onClick={handleBack}>
+        ←
+        </button>
+      {topButtons.map((topButton,i)=>(
+        <Tooltip title={topButton} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
+        <span
+        key={i}
+        className={`flex w-fit p-2 text-[14px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 ${topButton=='<' ? 'hover:cursor-pointer' : 'hover:cursor-help'}`}
+      >
+        {topButton}
+      </span>
+      </Tooltip>
+      ))}
+      </div>
+        <h1 className='text-6xl'>{vault}</h1>
+        <p className='text-[20px] text-gray-500'>Grow your sUSDe when the price of ETH goes up</p>
+
+        <div className="mt-12 grid grid-cols-2 space-x-4">
+            {stats.map((stat, index)=>(
+               <div key={index} className="border border-gray-700 bg-opacity-25 w-auto md:w-120 py-2 px-2">
+               <p className="text-gray-500 text-sm">{stat.name}</p>
+               <p className="text-[20px] font-semibold">{stat.value}</p>
+             </div>
+            ))}
+      </div>
+    </div>
+    <div className='flex w-full md:px-[70px] flex-col'> 
+    <div className='md:px-[30px] md:border-r md:border-l border-gray-700 border-opacity-70 mx-4 md:mx-10'>
+    <span className='flex flex-col mt-10'>  
+    <h3 className='text-2xl font-semibold'>Your Position</h3>
+    <span className='my-10'>
+    </span>  
+    </span>
+    </div>
+    </div>
+    </LayoutComponents>
+  );
+};
+
+export default VaultPage;
