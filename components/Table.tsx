@@ -3,10 +3,17 @@ import Image from 'next/image';
 import { vaultData } from '@/data/tokenData';
 import Link from 'next/link';
 import Tooltip from './Tooltip';
+import { useRouter } from 'next/router';
 
 
 const VaultTable: React.FC = () => {
-  const arrow ='>';
+  const arrow ='→';
+  const router = useRouter();
+
+  const handleRowClick = (vaultName: string) => {
+    router.push(`/vault/${encodeURIComponent(vaultName)}`);
+  };
+
   return (
     <div className="overflow-x-auto">
       <table className="min-w-full text-white rounded-lg ">
@@ -23,7 +30,8 @@ const VaultTable: React.FC = () => {
           {vaultData.map((item, index) => (
             <tr
               key={index}
-              className="border-b border-gray-800 hover:bg-gray-800 hover:bg-opacity-30 transition-colors"
+              className="border-b border-gray-800 hover:bg-gray-800 hover:bg-opacity-30 hover:cursor-pointer transition-colors"
+              onClick={()=>handleRowClick(item.vault)}
             >
               <td className="p-4 flex items-center mt-2">
                 <Image
@@ -66,7 +74,7 @@ const VaultTable: React.FC = () => {
                     <Tooltip key={i} title={strat} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
                     <span
                       key={i}
-                      className="flex w-fit p-1 text-[10px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 hover:cursor-help"
+                      className="flex w-fit p-1 text-[10px] text-white focus:outline-none border border-gray-700 border-opacity-70 hover:cursor-help"
                     >
                       {strat}
                     </span>
@@ -76,9 +84,7 @@ const VaultTable: React.FC = () => {
               </td>
 
               <td className='py-4 pl-4 hover:cursor-pointer'>
-              <Link href={`/vault/${encodeURIComponent(item.vault)}`}>
                   {arrow}
-                </Link>
               </td>
             </tr>
           ))}

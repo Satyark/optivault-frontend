@@ -17,7 +17,7 @@ const Tooltip: React.FC<TooltipProps> = ({ content, children, title }) => {
     >
       {children}
       {showTooltip && (
-        <div className="absolute bottom-full w-64 p-3 border border-gray-700 border-opacity-70 bg-neutral-950 text-white text-[12px] shadow-lg z-30">
+        <div className="absolute bottom-full w-64 p-3 border border-gray-700 border-opacity-70 bg-neutral-950 text-white text-[12px] shadow-lg z-[999]">
           <h3 className="font-semibold mb-1">{title}</h3>
           <p>{content}</p>
         </div>
