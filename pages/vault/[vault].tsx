@@ -1,5 +1,8 @@
 import LayoutComponents from '@/components/layout/LayoutComponents';
 import Tooltip from '@/components/Tooltip';
+import DepositWithdraw from '@/components/vault-components/DepositWithdraw';
+import Position from '@/components/vault-components/Position';
+import Stratergy from '@/components/vault-components/Stratergy';
 import { useRouter } from 'next/router';
 import React from 'react';
 
@@ -46,15 +49,13 @@ const VaultPage: React.FC = () => {
             ))}
       </div>
     </div>
-    <div className='flex w-full md:px-[70px] flex-col'> 
-    <div className='md:px-[30px] md:border-r md:border-l border-gray-700 border-opacity-70 mx-4 md:mx-10'>
-    <span className='flex flex-col mt-10'>  
-    <h3 className='text-2xl font-semibold'>Your Position</h3>
-    <span className='my-10'>
-    </span>  
-    </span>
+    <Position/>
+    <div className='flex flex-col md:flex-row w-full'>
+      <Stratergy/>
+      {typeof vault === 'string' && <DepositWithdraw vaultName={vault} />}
+
     </div>
-    </div>
+    
     </LayoutComponents>
   );
 };
