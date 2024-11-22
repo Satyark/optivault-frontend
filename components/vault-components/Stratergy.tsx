@@ -1,11 +1,6 @@
 import React from 'react'
-import Dropdown from '../Dropdown'
-import { chains } from '@/data/tokenData'
-import Image from 'next/image';
-import { useTokenStore } from '@/stores/tokenNetworkStore';
 
 const Strategy = () => {
-    const { dropDownStateNetwork,setDropDownStateNetwork,dropDownStateToken, setDropDownStateToken,selectedNetwork, selectedToken } = useTokenStore();
 
   return (
     <div className='flex w-full md:pl-[70px] flex-col border-t md:border-none border-gray-700'> 
