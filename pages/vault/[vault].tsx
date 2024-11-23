@@ -50,7 +50,7 @@ const VaultPage: React.FC = () => {
       </div>
     </div>
     <Position/>
-    <div className='flex flex-col md:flex-row w-full'>
+    <div className='flex flex-col md:flex-row w-full h-full'>
       <Stratergy/>
       {typeof vault === 'string' && <DepositWithdraw vaultName={vault} />}
 

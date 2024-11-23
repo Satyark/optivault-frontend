@@ -44,7 +44,7 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({vaultName}) => {
           onClick={()=>withBtnClick()}>Withdraw</button>
         </div>
         <button className='text-[16px] border border-gray-700 border-opacity-70 hover:border-white
-            hover:cursor-pointer p-2'>Get sUSDe</button>
+            hover:cursor-pointer p-2'>Get {vaultName.split(' ')[0]}</button>
       </div>
 
     <span className="">
