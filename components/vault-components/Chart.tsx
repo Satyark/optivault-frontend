@@ -61,8 +61,8 @@ const Chart = () => {
       <stop offset="95%" stopColor="#82ca9d" stopOpacity={0}/>
     </linearGradient>
   </defs>
-  <XAxis dataKey="name"  tick={{ fontSize: 12 }}/>
-  <YAxis tick={{ fontSize: 12 }} />
+  <XAxis dataKey="name"  tick={false}/>
+  <YAxis tick={false} />
   {/* <CartesianGrid strokeDasharray="3 3" horizontalCoordinatesGenerator={(props) => props.height > 250 ? [75, 150, 225] : [100, 200]} /> */}
   <Tooltip />
   <Area type="monotone" dataKey="uv" stroke="#8884d8" fillOpacity={1} fill="url(#colorUv)" />
