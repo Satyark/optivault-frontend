@@ -10,7 +10,7 @@ const Strategy = () => {
           <p className="text-gray-500 text-sm mt-1 md:mt-2">
             Monitor the performance of the vault for this week&#39;s strikes
           </p>
-          <span className="flex flex-col md:flex-row md:gap-[150px] md:my-8">
+          <span className="flex flex-col md:flex-row md:gap-[150px] mt-2 md:my-8">
             <Chart/>
           </span>
         </span>

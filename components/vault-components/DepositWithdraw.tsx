@@ -33,7 +33,7 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({vaultName}) => {
 
   return (
     <div className='flex md:w-2/3 md:pr-[70px] flex-col border-t md:border-none border-gray-700'> 
-    <div className='px-6 md:px-[30px] md:border-x md:border-b border-gray-700 border-opacity-70 xs:mr-4 md:mr-10 py-2 md:py-10'>
+    <div className='px-6 md:px-[30px] md:border-r md:border-b border-gray-700 border-opacity-70 xs:mr-4 md:mr-10 py-2 md:py-10'>
       <div className='flex mt-4 justify-between'>
         <div>
           <button className={`text-[16px] border border-gray-700 border-opacity-70 hover:border-white
@@ -68,7 +68,7 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({vaultName}) => {
                   </span>
                   <input type="number" className="appearance-none flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none hover:border" placeholder={vaultName ? "0 "+vaultName  : "0 usdc"}/>
               </span>
-              <span className='flex justify-center items-center mt-5 w-full'>
+              <span className='flex justify-center items-center mt-5 mb-5 md:mb-0.5 w-full'>
               {!isConnected && (<ConnectButton/>)}
               </span>
     </div>
