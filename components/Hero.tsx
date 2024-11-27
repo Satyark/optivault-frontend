@@ -15,8 +15,8 @@ const Hero = () => {
       }, []);
 
   return (
-    <div className='max-w-7xl w-full flex justify-start items-center mt-20 md:mt-10 p-5'>
-        <div className='w-auto h-auto md:w-[600px] height-[600px] text-6xl md:text-7xl'>
+    <div className='max-w-7xl w-full flex justify-start items-center mt-10 md:mt-10 p-5'>
+        <div className='w-auto h-auto md:w-[600px] height-[600px] text-3xl md:text-5xl'> 
         Experience the most
         powerful
         <br/>
@@ -24,21 +24,21 @@ const Hero = () => {
         <br/>
         protocol in Defi
 
-        <p className="mt-4 text-gray-500 text-xl">
+        <p className="mt-4 text-gray-500 text-[10px] md:text-[16px]">
           Derive is a decentralized protocol that creates unique and
           programmable on-chain options, perpetuals, and structured products.
         </p>
         
         {/* Button */}
-        <p className="mt-5 text-gray-500 text-xl -mb-6 md:-mb-6">Deposit to start earning $DRV</p>
+        <p className="mt-5 text-gray-500 text-[10px] md:text-[16px]">Deposit to start earning $DRV</p>
         {isMounted &&(<AnimatedModalDemo/>)}
 
        {/* Stats */}
-        <div className="mt-16 grid grid-cols-3 space-x-4">
+        <div className="mt-8 md:mt-16 grid grid-cols-3 space-x-4">
             {stats.map((stat, index)=>(
                <div key={index} className="border border-gray-700 bg-opacity-25 w-auto md:w-100 py-2 pl-2">
-               <p className="text-gray-500 text-sm">{stat.name}</p>
-               <p className="text-[20px] font-semibold">{stat.value}</p>
+               <p className="text-gray-500 text-[10px] md:text-sm">{stat.name}</p>
+               <p className="text-[14px] md:text-[20px] font-semibold">{stat.value}</p>
              </div>
             ))}
       </div>

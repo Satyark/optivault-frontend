@@ -54,7 +54,7 @@ const Dropdown = ({chains, isNetwork,value, setValue}: {chains: Chain[], isNetwo
         aria-haspopup="true"
         onClick={toggleDropdown}
       >
-        <span className='flex justify-center items-center gap-2'>
+        <span className='flex justify-center items-center gap-2 text-[12px]'>
           {value? (
             <Image src={value.logo} alt='/' width={20} height={20} className=''/>
           ): <Image src={chains[0].logo} alt='/' width={20} height={20} className=''/>}
@@ -87,7 +87,7 @@ const Dropdown = ({chains, isNetwork,value, setValue}: {chains: Chain[], isNetwo
           {chains?.map((chain) => (
               <button
                 key={chain.name}
-                className="flex justify-between items-center gap-2 w-full px-4 py-2 text-sm text-white hover:bg-gray-700"
+                className="flex justify-between items-center gap-2 w-full px-4 py-2 text-[12px] text-white hover:bg-gray-700"
                 role="menuitem"
                 onClick={() => handleChain(chain)}
               >

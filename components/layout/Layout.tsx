@@ -3,7 +3,13 @@ import { BackgroundBeams } from '../ui/BackgroundBeems';
 import { Outfit } from 'next/font/google';
 import NavBar from '../NavBar';
 import NavFooter from '../NavFooter';
+import { Press_Start_2P } from "next/font/google";
 
+const pressStart2P = Press_Start_2P({
+  weight: "400", // Adjust based on font availability
+  subsets: ["latin"],
+  display: "swap",
+});
 const outfit = Outfit({
   subsets: ['latin'],
   variable: '--font-outfit',
@@ -12,7 +18,7 @@ const outfit = Outfit({
 
 const Layout = ({ children }: PropsWithChildren) => {
   return (
-    <div className={`${outfit.variable} font-sans min-h-screen w-full bg-neutral-950 relative flex flex-col items-center justify-start antialiased`}>
+    <div className={`${pressStart2P.className} font-sans min-h-screen w-full bg-neutral-950 relative flex flex-col items-center justify-start antialiased`}>
       <div className='relative z-10 w-full'>
       <div className="fixed top-0 left-0 right-0 z-10">
     <NavBar />

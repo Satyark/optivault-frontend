@@ -40,7 +40,7 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
           <div>
             <button
               className={clsx(
-                'text-[16px]',
+                'text-[10px] md:text-[14px]',
                 'border',
                 'border-gray-700',
                 'border-opacity-70',
@@ -56,7 +56,7 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
             </button>
             <button
               className={clsx(
-                'text-[16px]',
+                'text-[10px] md:text-[14px]',
                 'border',
                 'border-gray-700',
                 'border-opacity-70',
@@ -71,13 +71,13 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
               Withdraw
             </button>
           </div>
-          <button className="text-[16px] border border-gray-700 border-opacity-70 hover:border-white hover:cursor-pointer p-2">
+          <button className="text-[10px] md:text-[14px] border border-gray-700 border-opacity-70 hover:border-white hover:cursor-pointer p-2">
             Get {vaultName.split(' ')[0]}
           </button>
         </div>
 
         <span>
-          <p className="text-[14px] mt-6">Network</p>
+          <p className="text-[10px] md:text-[14px] mt-6">Network</p>
           <Dropdown chains={chains} isNetwork={true} value={dropDownStateNetwork} setValue={setDropDownStateNetwork} />
           <span className="flex justify-start items-center gap-2">
             {chains.map((chain) => (
@@ -97,16 +97,16 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
 
         <span>
           <span className="flex justify-between items-center mt-6">
-            <p className="text-[14px]">Amount</p>
+            <p className="text-[10px] md:text-[14px]">Amount</p>
           </span>
           <input
             type="number"
-            className="appearance-none flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none hover:border"
+            className="appearance-none flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[10px] md:text-[14px] font-manrope text-white focus:outline-none hover:border"
             placeholder={vaultName ? "0 " + vaultName : "0 usdc"}
           />
         </span>
 
-        <span className="flex justify-center items-center mt-5 mb-5 md:mb-0.5 w-full">
+        <span className="flex justify-center items-center mt-5 mb-5 md:mb-1 w-full">
           {!isConnected && (<ConnectButton />)}
         </span>
       </div>
