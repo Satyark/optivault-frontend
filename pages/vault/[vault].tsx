@@ -1,10 +1,12 @@
 import LayoutComponents from '@/components/layout/LayoutComponents';
-import Tooltip from '@/components/Tooltip';
+// import Tooltip from '@/components/Tooltip';
 import DepositWithdraw from '@/components/vault-components/DepositWithdraw';
 import Position from '@/components/vault-components/Position';
 import Stratergy from '@/components/vault-components/Stratergy';
 import { useRouter } from 'next/router';
 import React from 'react';
+import { Tooltip } from 'react-tooltip';
+import "react-tooltip/dist/react-tooltip.css";
 
 const VaultPage: React.FC = () => {
   const router = useRouter();
@@ -27,15 +29,26 @@ const VaultPage: React.FC = () => {
         ←
         </button>
       {topButtons.map((topButton,i)=>(
-        <Tooltip key={i} title={topButton} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
+        // <Tooltip key={i} title={topButton} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
         <span
         key={i}
         className={`flex w-fit p-1 text-[12px] md:p-2 md:text-[14px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 ${topButton=='<' ? 'hover:cursor-pointer' : 'hover:cursor-help'}`}
+        data-tooltip-id={`tooltip-${i}`}
       >
         {topButton}
       </span>
-      </Tooltip>
+      // </Tooltip>
       ))}
+      {topButtons.map((topButton, i) => (
+                  <Tooltip id={`tooltip-${i}`} key={`tooltip-${i}`} 
+                  className="!p-0" 
+                  render={()=>(
+                    <div className="w-64 p-3 border border-gray-700 border-opacity-70 bg-neutral-950 text-white text-[12px] shadow-lg">
+                    <h3 className="font-semibold mb-1">{topButton}</h3>
+                    <p>Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).</p>
+                  </div>
+                  )}/>
+                ))}
       </div>
         <h1 className='text-6xl'>{vault}</h1>
         <p className='text-[20px] text-gray-500 mr-2'>Grow your sUSDe when the price of ETH goes up</p>

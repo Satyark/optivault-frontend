@@ -1,8 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import { vaultData } from '@/data/tokenData';
-import Link from 'next/link';
-import Tooltip from './Tooltip';
+import { Tooltip } from "react-tooltip";
+import "react-tooltip/dist/react-tooltip.css";
 import { useRouter } from 'next/router';
 
 
@@ -69,17 +69,26 @@ const VaultTable: React.FC = () => {
               </td>
 
               <td className="p-4">
-                <div className="flex flex-col space-y-1 max-w-[200px ">
+                <div className="flex flex-col space-y-1 ">
                   {item.strategy.map((strat, i) => (
-                    <Tooltip key={i} title={strat} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
                     <span
                       key={i}
                       className="flex w-fit p-1 text-[10px] text-white focus:outline-none border border-gray-700 border-opacity-70 hover:cursor-help"
+                      data-tooltip-id={`tooltip-${i}`}
                     >
                       {strat}
                     </span>
-                    </Tooltip>
                   ))}
+                  {item.strategy.map((strat, i) => (
+                  <Tooltip id={`tooltip-${i}`} key={`tooltip-${i}`} 
+                  className="!p-0" 
+                  render={()=>(
+                    <div className="w-64 p-3 border border-gray-700 border-opacity-70 bg-neutral-950 text-white text-[12px] shadow-lg">
+                    <h3 className="font-semibold mb-1">{strat}</h3>
+                    <p>Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).</p>
+                  </div>
+                  )}/>
+                ))}
                 </div>
               </td>
 
