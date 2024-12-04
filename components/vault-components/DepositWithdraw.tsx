@@ -108,6 +108,11 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
 
         <span className="flex justify-center items-center mt-5 mb-5 md:mb-0.5 w-full">
           {!isConnected && (<ConnectButton />)}
+          {isConnected && (
+            <button className="bg-[#15fe86] text-black font-semibold px-8 py-2.5 -mr-6 transition duration-300 hover:bg-gray-500 hover:text-[#15fe86] text-sm">
+            SUPPLY USDC
+          </button>
+          )}
         </span>
       </div>
     </div>
