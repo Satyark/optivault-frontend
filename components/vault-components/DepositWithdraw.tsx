@@ -41,7 +41,7 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
           <div>
             <button
               className={clsx(
-                'text-[10px] md:text-[14px]',
+                'text-[12px] md:text-[14px]',
                 'border',
                 'border-gray-700',
                 'border-opacity-70',
@@ -57,7 +57,7 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
             </button>
             <button
               className={clsx(
-                'text-[10px] md:text-[14px]',
+                'text-[12px] md:text-[14px]',
                 'border',
                 'border-gray-700',
                 'border-opacity-70',
@@ -72,7 +72,7 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
               Withdraw
             </button>
           </div>
-          <button className="text-[10px] md:text-[14px] border border-gray-700 border-opacity-70 hover:border-white hover:cursor-pointer p-2">
+          <button className="text-[12px] md:text-[14px] border border-gray-700 border-opacity-70 hover:border-white hover:cursor-pointer p-2">
             Get {vaultName.split(' ')[0]}
           </button>
         </div>

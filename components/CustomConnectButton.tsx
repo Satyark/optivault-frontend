@@ -19,7 +19,7 @@ const CustomConnectButton = () => {
             // fontSize: '16px',
             fontWeight: 'bold',
           }}
-          className="bg-[#15fe86] text-black px-6 py-3 mr-4 transition duration-300 hover:bg-gray-500 hover:text-[#15fe86] text-[10px] md:text-[12px]"
+          className="bg-[#15fe86] text-black px-6 py-3 mr-4 transition duration-300 hover:bg-gray-500 hover:text-[#15fe86] text-[12px]"
           onClick={openConnectModal}
         >
           Connect Wallet

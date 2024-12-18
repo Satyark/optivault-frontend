@@ -24,14 +24,14 @@ const VaultPage: React.FC = () => {
      
     <div className='w-full flex flex-col justify-center items-start py-[30px] md:py-[50px] pl-[20px] md:pl-[120px] border-b border-gray-700 border-opacity-70 font-semibold'>
     <div className='flex gap-3 mb-10'>
-        <button className="flex w-fit p-1 text-[8px] md:p-2 md:text-[14px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 hover:cursor-pointer" onClick={handleBack}>
+        <button className="flex w-fit p-1 text-[8px] md:p-2 md:text-[12px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 hover:cursor-pointer" onClick={handleBack}>
         ←
         </button>
       {topButtons.map((topButton,i)=>(
         // <Tooltip key={i} title={topButton} content='Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).'>
         <span
         key={i}
-        className={`flex w-fit p-1 text-[8px] md:p-2 md:text-[14px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 ${topButton=='<' ? 'hover:cursor-pointer' : 'hover:cursor-help'}`}
+        className={`flex w-fit p-1 text-[8px] md:p-2 md:text-[12px] text-white focus:outline-none mt-2 border border-gray-700 border-opacity-70 ${topButton=='<' ? 'hover:cursor-pointer' : 'hover:cursor-help'}`}
         data-tooltip-id={`tooltip-${i}`}
       >
         {topButton}
@@ -49,14 +49,14 @@ const VaultPage: React.FC = () => {
                   )}/>
                 ))}
       </div>
-        <h1 className='text-5xl'>{vault}</h1>
-        <p className='text-[16px] text-gray-500 mr-2'>Grow your sUSDe when the price of ETH goes up</p>
+        <h1 className=' text-4xl md:text-5xl'>{vault}</h1>
+        <p className='text-[12px] md:text-[16px] text-gray-500 mr-2'>Grow your sUSDe when the price of ETH goes up</p>
 
-        <div className="mt-12 flex flex-col md:flex-row gap-4">
+        <div className="mt-6 md:mt-12 flex flex-col md:flex-row gap-4">
             {stats.map((stat, index)=>(
                <div key={index} className="border border-gray-700 bg-opacity-25 w-fit md:w-120 py-2 px-2">
-               <p className="text-gray-500 text-[12px]">{stat.name}</p>
-               <p className="text-[12px] md:text-[16px] font-semibold">{stat.value}</p>
+               <p className="text-gray-500 text-[10px]">{stat.name}</p>
+               <p className="text-[11px] md:text-[14px] font-semibold">{stat.value}</p>
              </div>
             ))}
       </div>
