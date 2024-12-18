@@ -9,7 +9,7 @@ const NavFooter = () => {
   ];
   return (
     <div className='w-full flex items-center justify-center bg-black border-t border-gray-700 border-opacity-70 p-6'>
-        <div className='flex justify-center items-center text-gray-500 gap-3 text-[14px]'>
+        <div className='flex justify-center items-center text-gray-500 gap-3 text-[12px]'>
         {options.map((option, index) => (
           <a 
             key={index} 

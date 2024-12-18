@@ -13,6 +13,9 @@ const config: Config = {
   darkMode: "class",
   theme: {
     extend: {
+      fontFamily: {
+        ethnocentric: ['Ethnocentric', 'sans-serif'],
+        },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",

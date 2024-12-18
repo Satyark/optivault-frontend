@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import React from 'react';
-import { ConnectButton } from '@rainbow-me/rainbowkit';
+import CustomConnectButton from './CustomConnectButton';
 
 const NavBar = () => {
   const options = [
@@ -12,8 +12,8 @@ const NavBar = () => {
 
   return (
     <div className="w-full flex items-center justify-between bg-black border-b border-gray-700 border-opacity-70 p-3">
-      <div className="flex justify-center items-center text-gray-500 gap-5 text-[12px]">
-        <Image src="/optivault.svg" alt="Logo" width={40} height={40} />
+      <div className="flex justify-center items-center text-gray-500 gap-8 ml-4 text-[12px]">
+        <Image src="/OPTIVAULTText.svg" alt="Logo" width={125} height={135} className='mr-2 md:mr-0'/>
         {options.map((option, index) => (
           <a 
             key={index} 
@@ -24,7 +24,7 @@ const NavBar = () => {
           </a>
         ))}
       </div>
-      <ConnectButton />
+      <CustomConnectButton/>
     </div>
   );
 };

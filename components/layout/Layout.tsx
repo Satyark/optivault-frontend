@@ -18,7 +18,7 @@ const outfit = Outfit({
 
 const Layout = ({ children }: PropsWithChildren) => {
   return (
-    <div className={`${pressStart2P.className} font-sans min-h-screen w-full bg-neutral-950 relative flex flex-col items-center justify-start antialiased`}>
+    <div className={`${outfit.variable} font-ethnocentric min-h-screen w-full bg-neutral-950 relative flex flex-col items-center justify-start antialiased`}>
       <div className='relative z-10 w-full'>
       <div className="fixed top-0 left-0 right-0 z-10">
     <NavBar />

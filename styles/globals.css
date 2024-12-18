@@ -31,3 +31,17 @@ body {
     text-wrap: balance;
   }
 }
+
+@font-face {
+  font-family: 'Ethnocentric';
+  src: url('/fonts/Ethnocentric Rg.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Ethnocentric';
+  src: url('/fonts/Ethnocentric Rg It.otf') format('opentype');
+  font-weight: normal;
+  font-style: italic;
+}

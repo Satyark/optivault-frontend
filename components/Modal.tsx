@@ -71,7 +71,7 @@ export function AnimatedModalDemo() {
                     Available: {isConnected?  `${balance} ${selectedToken.toUpperCase()}`: "0"}
                     </p>
                   </span>
-                  <input type="text" className="flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[12px] font-manrope text-white focus:outline-none hover:border" placeholder="0 USDC"/>
+                  <input type="text" className="flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[12px] font-manrope text-white focus:outline-none" placeholder="0 USDC"/>
                 </span>
                 {/* <span className="flex justify-between items-center">
                   <Tooltip content="Derive allows you to pay network fees in the deposit token so that you don't need to fund your wallet with gas (ETH).">

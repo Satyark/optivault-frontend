@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useTokenStore } from '@/stores/tokenNetworkStore';
 import { useAccount } from 'wagmi';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
+import CustomConnectButton from '../CustomConnectButton';
 
 interface DepositWithdrawProps {
   vaultName: string;
@@ -101,13 +102,13 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
           </span>
           <input
             type="number"
-            className="appearance-none flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[10px] md:text-[14px] font-manrope text-white focus:outline-none hover:border"
+            className="focus:outline-none flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[14px] font-manrope text-white"
             placeholder={vaultName ? "0 " + vaultName : "0 usdc"}
           />
         </span>
 
         <span className="flex justify-center items-center mt-5 mb-5 md:mb-1 w-full">
-          {!isConnected && (<ConnectButton />)}
+          {!isConnected && (<CustomConnectButton />)}
         </span>
       </div>
     </div>
