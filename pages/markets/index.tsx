@@ -30,15 +30,16 @@ const Markets = () => {
           SUPPLY USDC
         </button>)}
     </span>
-    <span className='flex'>
-  <button className={`${view=='grid' ? 'bg-[#15fe86]' : 'bg-gray-500'} rounded-[10px] p-2 mr-2 transition duration-300`}
+    {/* Toggle buttons: aria-pressed tells screen readers which view is on */}
+    <span className='flex' role='group' aria-label='Markets view'>
+  <button type='button' aria-pressed={view=='grid'} aria-label='Grid view' className={`${view=='grid' ? 'bg-[#15fe86]' : 'bg-gray-500'} rounded-[10px] p-2 mr-2 transition duration-300 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
     onClick={()=>{setView('grid')}}>
-      <Image src='/gridview.svg' alt='/' width={14} height={14}/>
+      <Image src='/gridview.svg' alt='' width={14} height={14}/>
     </button>
 
-    <button className={`${view=='table' ? 'bg-[#15fe86]' : 'bg-gray-500'} rounded-[10px] p-2 mr-2 transition duration-300`}
+    <button type='button' aria-pressed={view=='table'} aria-label='Table view' className={`${view=='table' ? 'bg-[#15fe86]' : 'bg-gray-500'} rounded-[10px] p-2 mr-2 transition duration-300 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
     onClick={()=>{setView('table')}}>
-      <Image src='/tableview.svg' alt='/' width={14} height={14}/>
+      <Image src='/tableview.svg' alt='' width={14} height={14}/>
     </button>
     </span> 
     </div> 

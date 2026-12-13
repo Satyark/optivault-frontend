@@ -65,24 +65,25 @@ const MarketTable: React.FC = () => {
           ))}
         </tbody>
       </table>
-      <div className='flex justify-center items-center text-[16px] gap-2 mt-4'>
-          <button className={`text-gray-700 ${!table.getCanPreviousPage() ? 'cursor-not-allowed' : 'cursor-pointer'}`}
-          onClick={() => table.previousPage()}
-          disabled={!table.getCanPreviousPage()}>
-            &lt;
+      {/* aria-disabled instead of disabled: a disabled button drops keyboard focus to <body> when you reach the first/last page */}
+      <nav aria-label='Markets table pages' className='flex justify-center items-center text-[16px] gap-2 mt-4'>
+          <button type='button' aria-label='Previous page' aria-disabled={!table.getCanPreviousPage()}
+          className={`${!table.getCanPreviousPage() ? 'text-gray-700 cursor-not-allowed' : 'text-gray-400 cursor-pointer'} focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+          onClick={() => { if (table.getCanPreviousPage()) table.previousPage(); }}>
+            <span aria-hidden='true'>&lt;</span>
           </button>
-          <div className='border border-gray-800 px-5 py-2 rounded-2xl'>
+          <p className='border border-gray-800 px-5 py-2 rounded-2xl' aria-live='polite' aria-atomic='true'>
+            <span className='sr-only'>Page </span>
             {table.getState().pagination.pageIndex + 1}
-
-          </div>
-          <button 
-          className={`text-gray-700 ${!table.getCanNextPage() ? 'cursor-not-allowed' : 'cursor-pointer'}`}
-          onClick={() => table.nextPage()}
-          disabled={!table.getCanNextPage()}
+            <span className='sr-only'> of {Math.max(table.getPageCount(), 1)}</span>
+          </p>
+          <button type='button' aria-label='Next page' aria-disabled={!table.getCanNextPage()}
+          className={`${!table.getCanNextPage() ? 'text-gray-700 cursor-not-allowed' : 'text-gray-400 cursor-pointer'} focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+          onClick={() => { if (table.getCanNextPage()) table.nextPage(); }}
           >
-            &gt;
+            <span aria-hidden='true'>&gt;</span>
           </button>
-      </div>
+      </nav>
     </div>
   );
 };

@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useId } from "react";
 import {
   Modal,
   ModalBody,
@@ -23,6 +23,8 @@ export function AnimatedModalDemo() {
   const { balance} = useTokenBalance(selectedNetwork, selectedToken);
 
   const networkFee = 0.0017;
+  const networkLabelId = useId();
+  const tokenLabelId = useId();
 
   return (
     <div className="flex items-center justify-start">
@@ -36,28 +38,28 @@ export function AnimatedModalDemo() {
           <ModalContent>
                 <h3 className="text-[24px]">Deposit</h3>
                 <span className="mt-8">
-                  <p className="text-[14px]">Network</p>
-                  <Dropdown chains={chains} isNetwork={true} value={dropDownStateNetwork} setValue={setDropDownStateNetwork} />
-                  <span className="flex justify-start items-center gap-2">
-                  {chains.map((chain)=>(<button key={chain.name} className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] text-white focus:outline-none mt-2"
+                  <p className="text-[14px]" id={networkLabelId}>Network</p>
+                  <Dropdown chains={chains} isNetwork={true} value={dropDownStateNetwork} setValue={setDropDownStateNetwork} labelId={networkLabelId} />
+                  <span className="flex justify-start items-center gap-2" role="group" aria-labelledby={networkLabelId}>
+                  {chains.map((chain)=>(<button type="button" key={chain.name} aria-pressed={chain.name === dropDownStateNetwork?.name} className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] text-white focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white mt-2"
                   onClick={()=>{setDropDownStateNetwork(chain)}}
                   >
                   <span className='flex gap-1 items-center'>
-                  <Image src={chain.logo} alt={chain.name} width={12} height={12} />
+                  <Image src={chain.logo} alt="" width={12} height={12} />
                   {chain.name}
                   </span>
                 </button>))}
                 </span>
                 </span>
                 <span className="my-6">
-                  <p className="text-[14px]">Token</p>
-                  <Dropdown chains={tokens} value={dropDownStateToken} setValue={setDropDownStateToken}/>
-                  <span className="flex justify-start items-center gap-2">
-                  {tokens.map((token)=>(<button key={token.name} className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] text-white focus:outline-none mt-2"
+                  <p className="text-[14px]" id={tokenLabelId}>Token</p>
+                  <Dropdown chains={tokens} value={dropDownStateToken} setValue={setDropDownStateToken} labelId={tokenLabelId}/>
+                  <span className="flex justify-start items-center gap-2" role="group" aria-labelledby={tokenLabelId}>
+                  {tokens.map((token)=>(<button type="button" key={token.name} aria-pressed={token.name === dropDownStateToken?.name} className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] text-white focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white mt-2"
                   onClick={()=>{setDropDownStateToken(token)}}
                   >
                   <span className='flex gap-1 items-center'>
-                  <Image src={token.logo} alt={token.name} width={12} height={12} />
+                  <Image src={token.logo} alt="" width={12} height={12} />
                   {token.name}
                   </span>
                 </button>))}

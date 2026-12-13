@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useId, useState } from 'react'
 import clsx from 'clsx';
 import Dropdown from '../Dropdown'
 import { chains } from '@/data/tokenData'
@@ -13,81 +13,98 @@ interface DepositWithdrawProps {
 
 const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
   const { isConnected } = useAccount();
-  const [depBtnColor, setDepBtnColor] = useState('text-black');
-  const [withBtnColor, setWithBtnColor] = useState('text-white');
-  const [depBg, setDepBg] = useState('bg-white');
-  const [withBg, setWithBg] = useState('');
+  const [mode, setMode] = useState<'deposit' | 'withdraw'>('deposit');
+  const [amount, setAmount] = useState('');
+  const [amountError, setAmountError] = useState('');
   const { dropDownStateNetwork, setDropDownStateNetwork } = useTokenStore();
 
-  const depBtnClick = () => {
-    setDepBtnColor('text-black');
-    setDepBg('bg-white');
-    setWithBtnColor('text-white');
-    setWithBg('');
+  const id = useId();
+  const networkLabelId = `${id}-network`;
+  const amountId = `${id}-amount`;
+  const amountErrorId = `${id}-amount-error`;
+  const unit = vaultName || 'usdc';
+
+  // Digits with an optional decimal point, e.g. "10", "0.5", ".25".
+  const isValidAmount = (v: string) => v === '' || /^(\d+\.?\d*|\.\d+)$/.test(v.trim());
+
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setAmount(e.target.value);
+    // Clear an existing error as soon as it's fixed; don't raise new ones while typing.
+    if (amountError && isValidAmount(e.target.value)) setAmountError('');
   };
 
-  const withBtnClick = () => {
-    setWithBtnColor('text-black');
-    setWithBg('bg-white');
-    setDepBtnColor('text-white');
-    setDepBg('');
+  const handleAmountBlur = () => {
+    setAmountError(isValidAmount(amount) ? '' : 'Enter a number, for example 10 or 0.5.');
   };
+
+  // Visually the options look like the original buttons; underneath they are a native radio group,
+  // so Tab reaches the group once and the arrow keys switch between Deposit and Withdraw.
+  const modeOptionClass = clsx(
+    'inline-block',
+    'text-[16px]',
+    'border',
+    'border-gray-700',
+    'border-opacity-70',
+    'hover:border-white',
+    'hover:cursor-pointer',
+    'p-2',
+    'text-white',
+    'has-[:checked]:text-black',
+    'has-[:checked]:bg-white',
+    'has-[:focus-visible]:outline',
+    'has-[:focus-visible]:outline-2',
+    'has-[:focus-visible]:outline-offset-2',
+    'has-[:focus-visible]:outline-white'
+  );
 
   return (
     <div className="flex md:w-2/3 md:pr-[70px] flex-col border-t md:border-none border-gray-700">
       <div className="px-6 md:px-[30px] md:border-r md:border-b border-gray-700 border-opacity-70 xs:mr-4 md:mr-10 py-2 md:py-10">
         <div className="flex mt-4 justify-between">
-          <div>
-            <button
-              className={clsx(
-                'text-[16px]',
-                'border',
-                'border-gray-700',
-                'border-opacity-70',
-                'hover:border-white',
-                'hover:cursor-pointer',
-                'p-2',
-                depBtnColor, // Dynamically setting the text color
-                depBg // Dynamically setting the background color
-              )}
-              onClick={depBtnClick}
-            >
+          <fieldset>
+            <legend className="sr-only">Transaction type</legend>
+            <label className={modeOptionClass}>
+              <input
+                type="radio"
+                name={`${id}-mode`}
+                value="deposit"
+                className="sr-only"
+                checked={mode === 'deposit'}
+                onChange={() => setMode('deposit')}
+              />
               Deposit
-            </button>
-            <button
-              className={clsx(
-                'text-[16px]',
-                'border',
-                'border-gray-700',
-                'border-opacity-70',
-                'hover:border-white',
-                'hover:cursor-pointer',
-                'p-2',
-                withBtnColor, // Dynamically setting the text color
-                withBg // Dynamically setting the background color
-              )}
-              onClick={withBtnClick}
-            >
+            </label>
+            <label className={modeOptionClass}>
+              <input
+                type="radio"
+                name={`${id}-mode`}
+                value="withdraw"
+                className="sr-only"
+                checked={mode === 'withdraw'}
+                onChange={() => setMode('withdraw')}
+              />
               Withdraw
-            </button>
-          </div>
+            </label>
+          </fieldset>
           <button className="text-[16px] border border-gray-700 border-opacity-70 hover:border-white hover:cursor-pointer p-2">
             Get {vaultName.split(' ')[0]}
           </button>
         </div>
 
         <span>
-          <p className="text-[14px] mt-6">Network</p>
-          <Dropdown chains={chains} isNetwork={true} value={dropDownStateNetwork} setValue={setDropDownStateNetwork} />
-          <span className="flex justify-start items-center gap-2">
+          <p className="text-[14px] mt-6" id={networkLabelId}>Network</p>
+          <Dropdown chains={chains} isNetwork={true} value={dropDownStateNetwork} setValue={setDropDownStateNetwork} labelId={networkLabelId} />
+          <span className="flex justify-start items-center gap-2" role="group" aria-labelledby={networkLabelId}>
             {chains.map((chain) => (
               <button
+                type="button"
                 key={chain.name}
-                className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] text-white focus:outline-none mt-2"
+                aria-pressed={chain.name === dropDownStateNetwork?.name}
+                className="flex justify-center w-auto px-2 py-2 bg-gray-600 text-[10px] text-white focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white mt-2"
                 onClick={() => { setDropDownStateNetwork(chain); }}
               >
                 <span className="flex gap-1 items-center">
-                  <Image src={chain.logo} alt={chain.name} width={12} height={12} />
+                  <Image src={chain.logo} alt="" width={12} height={12} />
                   {chain.name}
                 </span>
               </button>
@@ -97,13 +114,28 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
 
         <span>
           <span className="flex justify-between items-center mt-6">
-            <p className="text-[14px]">Amount</p>
+            <label htmlFor={amountId} className="text-[14px]">
+              Amount<span className="sr-only"> in {unit}</span>
+            </label>
           </span>
           <input
-            type="number"
-            className="appearance-none flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none hover:border"
-            placeholder={vaultName ? "0 " + vaultName : "0 usdc"}
+            id={amountId}
+            name="amount"
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            enterKeyHint="done"
+            value={amount}
+            onChange={handleAmountChange}
+            onBlur={handleAmountBlur}
+            aria-invalid={amountError ? true : undefined}
+            aria-describedby={amountErrorId}
+            className="appearance-none flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white hover:border"
+            placeholder={"0 " + unit}
           />
+          <p id={amountErrorId} aria-live="polite" className={clsx('text-[12px] text-red-400', amountError && 'mt-1')}>
+            {amountError}
+          </p>
         </span>
 
         <span className="flex justify-center items-center mt-5 mb-5 md:mb-0.5 w-full">
