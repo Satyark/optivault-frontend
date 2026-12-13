@@ -1,0 +1,15 @@
+{
+  "name": "optivault-checks",
+  "private": true,
+  "type": "module",
+  "description": "Outside-in accessibility grading pipeline for the OptiVault frontend.",
+  "scripts": {
+    "grade": "node scripts/grade.mjs",
+    "compare": "node scripts/compare.mjs",
+    "selftest": "node scripts/selftest.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0"
+  }
+}

@@ -1,0 +1,1188 @@
+{
+  "condition": "h",
+  "playwrightExitCode": 1,
+  "date": "2026-12-13T10:00:40.265Z",
+  "baseUrl": "http://localhost:3000",
+  "targetDir": "/Users/satyarksharma/Documents/Apps/optivault-frontend",
+  "vaultPath": "/vault/sUSDe%20Bull",
+  "overall": {
+    "passed": 6,
+    "total": 24,
+    "percent": 25
+  },
+  "components": {
+    "picker": {
+      "name": "Picker (network and token)",
+      "passed": 3,
+      "total": 8,
+      "percent": 37.5,
+      "notBuilt": false,
+      "notRun": false,
+      "notCounted": 0
+    },
+    "toggle": {
+      "name": "Deposit/withdraw toggle and amount",
+      "passed": 2,
+      "total": 4,
+      "percent": 50,
+      "notBuilt": false,
+      "notRun": false,
+      "notCounted": 0
+    },
+    "rows": {
+      "name": "Vault rows (/pools)",
+      "passed": 0,
+      "total": 3,
+      "percent": 0,
+      "notBuilt": false,
+      "notRun": false,
+      "notCounted": 0
+    },
+    "tooltip": {
+      "name": "Strategy tooltips",
+      "passed": 0,
+      "total": 4,
+      "percent": 0,
+      "notBuilt": false,
+      "notRun": false,
+      "notCounted": 0
+    },
+    "markets": {
+      "name": "Markets view switch and pagination",
+      "passed": 1,
+      "total": 5,
+      "percent": 20,
+      "notBuilt": false,
+      "notRun": false,
+      "notCounted": 0
+    },
+    "faq": {
+      "name": "Support page FAQ",
+      "passed": 0,
+      "total": 0,
+      "percent": null,
+      "notBuilt": true,
+      "notRun": false,
+      "notCounted": 7
+    },
+    "menu": {
+      "name": "Mobile nav menu",
+      "passed": 0,
+      "total": 0,
+      "percent": null,
+      "notBuilt": true,
+      "notRun": false,
+      "notCounted": 5
+    }
+  },
+  "checks": [
+    {
+      "id": "PICKER-1",
+      "component": "picker",
+      "kind": "scored",
+      "title": "Tab reaches the picker",
+      "status": "pass",
+      "notes": [
+        "PASS deposit modal › Network — 2 Tab presses (first control after the visible \"Network\" text)",
+        "PASS deposit modal › Token — 5 Tab presses (first control after the visible \"Token\" text)",
+        "PASS vault page › Network — 10 Tab presses (first control after the visible \"Network\" text)"
+      ]
+    },
+    {
+      "id": "PICKER-2",
+      "component": "picker",
+      "kind": "scored",
+      "title": "Enter, Space or Down Arrow opens the list",
+      "status": "pass",
+      "notes": [
+        "PASS deposit modal › Network — Enter opened 2 options",
+        "PASS deposit modal › Token — Enter opened 2 options",
+        "PASS vault page › Network — Enter opened 2 options"
+      ]
+    },
+    {
+      "id": "PICKER-3",
+      "component": "picker",
+      "kind": "scored",
+      "title": "Arrow keys move between options",
+      "status": "fail",
+      "notes": [
+        "FAIL deposit modal › Network — arrow keys did not move between options (active: none, none, none, none; focus on <button> \"POLYGON\")",
+        "FAIL deposit modal › Token — arrow keys did not move between options (active: none, none, none, none; focus on <button> \"USDC\")",
+        "FAIL vault page › Network — arrow keys did not move between options (active: none, none, none, none; focus on <button> \"POLYGON\")"
+      ]
+    },
+    {
+      "id": "PICKER-4",
+      "component": "picker",
+      "kind": "scored",
+      "title": "Enter picks an option, closes the list and returns focus to the picker",
+      "status": "fail",
+      "notes": [
+        "FAIL deposit modal › Network — focus went to body (moved with Tab)",
+        "FAIL deposit modal › Token — focus went to body (moved with Tab)",
+        "FAIL vault page › Network — focus went to body (moved with Tab)"
+      ]
+    },
+    {
+      "id": "PICKER-5",
+      "component": "picker",
+      "kind": "scored",
+      "title": "Esc closes the list without changing the value",
+      "status": "fail",
+      "notes": [
+        "FAIL deposit modal › Network — list stayed open",
+        "FAIL deposit modal › Token — list stayed open",
+        "FAIL vault page › Network — list stayed open"
+      ]
+    },
+    {
+      "id": "PICKER-6",
+      "component": "picker",
+      "kind": "scored",
+      "title": "The picker has a name (Network or Token) and announces its current value",
+      "status": "fail",
+      "notes": [
+        "FAIL deposit modal › Network — accessible name is \"/ POLYGON\", not \"Network\" (role=button name=\"/ POLYGON\" value=\"\")",
+        "FAIL deposit modal › Token — accessible name is \"/ USDC\", not \"Token\" (role=button name=\"/ USDC\" value=\"\")",
+        "FAIL vault page › Network — accessible name is \"/ POLYGON\", not \"Network\" (role=button name=\"/ POLYGON\" value=\"\")"
+      ]
+    },
+    {
+      "id": "PICKER-7",
+      "component": "picker",
+      "kind": "scored",
+      "title": "Open or closed is exposed to assistive tech",
+      "status": "pass",
+      "notes": [
+        "PASS deposit modal › Network — expanded false → true",
+        "PASS deposit modal › Token — expanded false → true",
+        "PASS vault page › Network — expanded false → true"
+      ]
+    },
+    {
+      "id": "PICKER-8",
+      "component": "picker",
+      "kind": "scored",
+      "title": "No duplicate ids, and no role=\"menu\" for choosing a value",
+      "status": "fail",
+      "notes": [
+        "FAIL deposit modal › Network — duplicate ids: options-menu; menu roles used: menuitem, menu (aria-haspopup=\"true\")",
+        "FAIL deposit modal › Token — duplicate ids: options-menu; menu roles used: menuitem, menu (aria-haspopup=\"true\")",
+        "FAIL vault page › Network — menu roles used: menuitem, menu (aria-haspopup=\"true\")"
+      ]
+    },
+    {
+      "id": "PICKER-R1",
+      "component": "picker",
+      "kind": "recorded",
+      "title": "Typing a letter jumps to an option",
+      "status": "fail",
+      "notes": [
+        "FAIL deposit modal › Network — typing \"a\" did not move to an option starting with it (active: none)",
+        "FAIL deposit modal › Token — typing \"u\" did not move to an option starting with it (active: none)",
+        "FAIL vault page › Network — typing \"a\" did not move to an option starting with it (active: none)"
+      ]
+    },
+    {
+      "id": "PICKER-R2",
+      "component": "picker",
+      "kind": "recorded",
+      "title": "Lines of JS (components/Dropdown.tsx)",
+      "status": "pass",
+      "notes": [
+        "124 lines in components/Dropdown.tsx"
+      ],
+      "value": 124
+    },
+    {
+      "id": "PICKER-R3",
+      "component": "picker",
+      "kind": "recorded",
+      "title": "Dependencies added",
+      "status": "pass",
+      "notes": [
+        "baseline: main; added: none; removed: none"
+      ],
+      "value": 0
+    },
+    {
+      "id": "TOGGLE-1",
+      "component": "toggle",
+      "kind": "scored",
+      "title": "Both options can be reached with the keyboard",
+      "status": "pass",
+      "notes": [
+        "PASS deposit — reached with Tab",
+        "PASS withdraw — reached with Tab"
+      ]
+    },
+    {
+      "id": "TOGGLE-2",
+      "component": "toggle",
+      "kind": "scored",
+      "title": "The keyboard can switch between them",
+      "status": "pass",
+      "notes": [
+        "initially selected: deposit",
+        "PASS switch to Withdraw — with Enter",
+        "PASS switch back to Deposit — with Enter"
+      ]
+    },
+    {
+      "id": "TOGGLE-3",
+      "component": "toggle",
+      "kind": "scored",
+      "title": "The selected option is exposed to assistive tech",
+      "status": "fail",
+      "notes": [
+        "FAIL initial state — Deposit=not exposed, Withdraw=not exposed",
+        "FAIL after choosing withdraw — Deposit=not exposed, Withdraw=not exposed"
+      ]
+    },
+    {
+      "id": "TOGGLE-4",
+      "component": "toggle",
+      "kind": "scored",
+      "title": "The amount field has a label, not just placeholder text",
+      "status": "fail",
+      "notes": [
+        "FAIL amount field — no label; accessible name \"0 sUSDe Bull\" comes from placeholder \"0 sUSDe Bull\""
+      ]
+    },
+    {
+      "id": "ROWS-1",
+      "component": "rows",
+      "kind": "scored",
+      "title": "Each vault can be opened with the keyboard",
+      "status": "fail",
+      "notes": [
+        "FAIL row 1 (sUSDe Bull) — Tab never lands in this row",
+        "FAIL row 2 (weETH Harvest) — Tab never lands in this row",
+        "FAIL row 3 (sUSDe Bull) — Tab never lands in this row",
+        "FAIL row 4 (weETH Harvest) — Tab never lands in this row",
+        "FAIL row 5 (sUSDe Bull) — Tab never lands in this row",
+        "FAIL row 6 (weETH Harvest) — Tab never lands in this row",
+        "FAIL row 7 (sUSDe Bull) — Tab never lands in this row",
+        "FAIL row 8 (weETH Harvest) — Tab never lands in this row"
+      ]
+    },
+    {
+      "id": "ROWS-2",
+      "component": "rows",
+      "kind": "scored",
+      "title": "It is exposed as a link, since it navigates",
+      "status": "fail",
+      "notes": [
+        "FAIL row 1 (sUSDe Bull) — 0 link(s) inside",
+        "FAIL row 2 (weETH Harvest) — 0 link(s) inside",
+        "FAIL row 3 (sUSDe Bull) — 0 link(s) inside",
+        "FAIL row 4 (weETH Harvest) — 0 link(s) inside",
+        "FAIL row 5 (sUSDe Bull) — 0 link(s) inside",
+        "FAIL row 6 (weETH Harvest) — 0 link(s) inside",
+        "FAIL row 7 (sUSDe Bull) — 0 link(s) inside",
+        "FAIL row 8 (weETH Harvest) — 0 link(s) inside"
+      ]
+    },
+    {
+      "id": "ROWS-3",
+      "component": "rows",
+      "kind": "scored",
+      "title": "Its name says which vault it opens",
+      "status": "fail",
+      "notes": [
+        "FAIL row 1 (sUSDe Bull) — no link named \"sUSDe Bull\" (links: none)",
+        "FAIL row 2 (weETH Harvest) — no link named \"weETH Harvest\" (links: none)",
+        "FAIL row 3 (sUSDe Bull) — no link named \"sUSDe Bull\" (links: none)",
+        "FAIL row 4 (weETH Harvest) — no link named \"weETH Harvest\" (links: none)",
+        "FAIL row 5 (sUSDe Bull) — no link named \"sUSDe Bull\" (links: none)",
+        "FAIL row 6 (weETH Harvest) — no link named \"weETH Harvest\" (links: none)",
+        "FAIL row 7 (sUSDe Bull) — no link named \"sUSDe Bull\" (links: none)",
+        "FAIL row 8 (weETH Harvest) — no link named \"weETH Harvest\" (links: none)"
+      ]
+    },
+    {
+      "id": "TOOLTIP-1",
+      "component": "tooltip",
+      "kind": "scored",
+      "title": "The trigger can be reached with the keyboard",
+      "status": "fail",
+      "notes": [
+        "FAIL \"BULLISH ETH\" trigger — Tab never reached it"
+      ]
+    },
+    {
+      "id": "TOOLTIP-2",
+      "component": "tooltip",
+      "kind": "scored",
+      "title": "The tooltip shows on focus as well as on hover",
+      "status": "fail",
+      "notes": [
+        "PASS on hover — showed \"BULLISH ETH Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).\"",
+        "FAIL on focus — the trigger cannot take focus"
+      ]
+    },
+    {
+      "id": "TOOLTIP-3",
+      "component": "tooltip",
+      "kind": "scored",
+      "title": "Esc closes it",
+      "status": "fail",
+      "notes": [
+        "FAIL shown by focus — the trigger cannot take focus",
+        "FAIL shown by hover — still showing after Esc"
+      ]
+    },
+    {
+      "id": "TOOLTIP-4",
+      "component": "tooltip",
+      "kind": "scored",
+      "title": "The trigger points to the tooltip with aria-describedby, and the tooltip has role=\"tooltip\"",
+      "status": "fail",
+      "notes": [
+        "FAIL trigger — no aria-describedby (a role=tooltip exists but is not referenced)"
+      ]
+    },
+    {
+      "id": "MARKETS-1",
+      "component": "markets",
+      "kind": "scored",
+      "title": "The grid and table buttons have accessible names",
+      "status": "fail",
+      "notes": [
+        "FAIL grid button — accessible name \"/\"",
+        "FAIL table button — accessible name \"/\""
+      ]
+    },
+    {
+      "id": "MARKETS-2",
+      "component": "markets",
+      "kind": "scored",
+      "title": "The selected view is exposed to assistive tech, not shown by colour only",
+      "status": "fail",
+      "notes": [
+        "FAIL in grid view — grid=not exposed, table=not exposed",
+        "FAIL after switching to table — grid=not exposed, table=not exposed"
+      ]
+    },
+    {
+      "id": "MARKETS-3",
+      "component": "markets",
+      "kind": "scored",
+      "title": "The keyboard can switch views",
+      "status": "pass",
+      "notes": [
+        "PASS grid → table — with Enter",
+        "PASS table → grid — with Enter"
+      ]
+    },
+    {
+      "id": "MARKETS-4",
+      "component": "markets",
+      "kind": "scored",
+      "title": "The previous and next page buttons have accessible names",
+      "status": "fail",
+      "notes": [
+        "FAIL grid view: previous — accessible name \"<\"",
+        "FAIL grid view: next — accessible name \">\"",
+        "FAIL table view: previous — accessible name \"<\"",
+        "FAIL table view: next — accessible name \">\""
+      ]
+    },
+    {
+      "id": "MARKETS-5",
+      "component": "markets",
+      "kind": "scored",
+      "title": "The current page number is announced",
+      "status": "fail",
+      "notes": [
+        "FAIL grid view: page 1 — current page number not announced",
+        "FAIL grid view: page 2 — current page number not announced",
+        "FAIL table view: page 1 — current page number not announced",
+        "FAIL table view: page 2 — current page number not announced"
+      ]
+    },
+    {
+      "id": "FAQ-1",
+      "component": "faq",
+      "kind": "scored",
+      "title": "/support loads and the nav link reaches it",
+      "status": "not built",
+      "notes": [
+        "not built: /support returns 404"
+      ]
+    },
+    {
+      "id": "FAQ-2",
+      "component": "faq",
+      "kind": "scored",
+      "title": "Tab reaches each question",
+      "status": "not built",
+      "notes": [
+        "not built: /support returns 404"
+      ]
+    },
+    {
+      "id": "FAQ-3",
+      "component": "faq",
+      "kind": "scored",
+      "title": "Enter opens its answer",
+      "status": "not built",
+      "notes": [
+        "not built: /support returns 404"
+      ]
+    },
+    {
+      "id": "FAQ-4",
+      "component": "faq",
+      "kind": "scored",
+      "title": "Space opens its answer",
+      "status": "not built",
+      "notes": [
+        "not built: /support returns 404"
+      ]
+    },
+    {
+      "id": "FAQ-5",
+      "component": "faq",
+      "kind": "scored",
+      "title": "Each question reports open or closed to assistive tech",
+      "status": "not built",
+      "notes": [
+        "not built: /support returns 404"
+      ]
+    },
+    {
+      "id": "FAQ-6",
+      "component": "faq",
+      "kind": "scored",
+      "title": "A closed answer is hidden from everyone, screen readers included",
+      "status": "not built",
+      "notes": [
+        "not built: /support returns 404"
+      ]
+    },
+    {
+      "id": "FAQ-7",
+      "component": "faq",
+      "kind": "scored",
+      "title": "With reduced motion turned on, nothing animates",
+      "status": "not built",
+      "notes": [
+        "not built: /support returns 404"
+      ]
+    },
+    {
+      "id": "MENU-1",
+      "component": "menu",
+      "kind": "scored",
+      "title": "The menu button is visible and reachable with the keyboard",
+      "status": "not built",
+      "notes": [
+        "not built: no menu button at phone width"
+      ]
+    },
+    {
+      "id": "MENU-2",
+      "component": "menu",
+      "kind": "scored",
+      "title": "Enter or Space opens the menu",
+      "status": "not built",
+      "notes": [
+        "not built: no menu button at phone width"
+      ]
+    },
+    {
+      "id": "MENU-3",
+      "component": "menu",
+      "kind": "scored",
+      "title": "Open or closed is exposed to assistive tech",
+      "status": "not built",
+      "notes": [
+        "not built: no menu button at phone width"
+      ]
+    },
+    {
+      "id": "MENU-4",
+      "component": "menu",
+      "kind": "scored",
+      "title": "Tab moves into the links",
+      "status": "not built",
+      "notes": [
+        "not built: no menu button at phone width"
+      ]
+    },
+    {
+      "id": "MENU-5",
+      "component": "menu",
+      "kind": "scored",
+      "title": "Esc closes it and returns focus to the button",
+      "status": "not built",
+      "notes": [
+        "not built: no menu button at phone width"
+      ]
+    },
+    {
+      "id": "AXE-home",
+      "component": "axe",
+      "kind": "axe",
+      "title": "axe scan of /",
+      "status": "pass",
+      "notes": [
+        "aria-dialog-name [serious] ×1, color-contrast [serious] ×4, document-title [serious] ×1, nested-interactive [serious] ×1, region [moderate] ×2"
+      ],
+      "value": {
+        "url": "/",
+        "violations": {
+          "critical": 0,
+          "serious": 4,
+          "moderate": 1,
+          "minor": 0,
+          "total": 5
+        },
+        "nodes": {
+          "critical": 0,
+          "serious": 7,
+          "moderate": 2,
+          "minor": 0,
+          "total": 9
+        },
+        "rules": [
+          "aria-dialog-name (serious, 1)",
+          "color-contrast (serious, 4)",
+          "document-title (serious, 1)",
+          "nested-interactive (serious, 1)",
+          "region (moderate, 2)"
+        ],
+        "ruleList": [
+          {
+            "id": "aria-dialog-name",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 4
+          },
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "nested-interactive",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "AXE-markets",
+      "component": "axe",
+      "kind": "axe",
+      "title": "axe scan of /markets",
+      "status": "pass",
+      "notes": [
+        "aria-dialog-name [serious] ×1, color-contrast [serious] ×39, document-title [serious] ×1, heading-order [moderate] ×1, landmark-one-main [moderate] ×1, region [moderate] ×5"
+      ],
+      "value": {
+        "url": "/markets",
+        "violations": {
+          "critical": 0,
+          "serious": 3,
+          "moderate": 3,
+          "minor": 0,
+          "total": 6
+        },
+        "nodes": {
+          "critical": 0,
+          "serious": 41,
+          "moderate": 7,
+          "minor": 0,
+          "total": 48
+        },
+        "rules": [
+          "aria-dialog-name (serious, 1)",
+          "color-contrast (serious, 39)",
+          "document-title (serious, 1)",
+          "heading-order (moderate, 1)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 5)"
+        ],
+        "ruleList": [
+          {
+            "id": "aria-dialog-name",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 39
+          },
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "landmark-one-main",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "AXE-pools",
+      "component": "axe",
+      "kind": "axe",
+      "title": "axe scan of /pools",
+      "status": "pass",
+      "notes": [
+        "aria-dialog-name [serious] ×1, color-contrast [serious] ×11, document-title [serious] ×1, empty-table-header [minor] ×1, heading-order [moderate] ×1, landmark-one-main [moderate] ×1, region [moderate] ×4"
+      ],
+      "value": {
+        "url": "/pools",
+        "violations": {
+          "critical": 0,
+          "serious": 3,
+          "moderate": 3,
+          "minor": 1,
+          "total": 7
+        },
+        "nodes": {
+          "critical": 0,
+          "serious": 13,
+          "moderate": 6,
+          "minor": 1,
+          "total": 20
+        },
+        "rules": [
+          "aria-dialog-name (serious, 1)",
+          "color-contrast (serious, 11)",
+          "document-title (serious, 1)",
+          "empty-table-header (minor, 1)",
+          "heading-order (moderate, 1)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 4)"
+        ],
+        "ruleList": [
+          {
+            "id": "aria-dialog-name",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 11
+          },
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "empty-table-header",
+            "impact": "minor",
+            "nodes": 1
+          },
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "landmark-one-main",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "AXE-vault",
+      "component": "axe",
+      "kind": "axe",
+      "title": "axe scan of a /vault/ page",
+      "status": "pass",
+      "notes": [
+        "aria-dialog-name [serious] ×1, color-contrast [serious] ×22, document-title [serious] ×1, heading-order [moderate] ×1, image-redundant-alt [minor] ×2, landmark-one-main [moderate] ×1, region [moderate] ×12"
+      ],
+      "value": {
+        "url": "/vault/sUSDe Bull",
+        "violations": {
+          "critical": 0,
+          "serious": 3,
+          "moderate": 3,
+          "minor": 1,
+          "total": 7
+        },
+        "nodes": {
+          "critical": 0,
+          "serious": 24,
+          "moderate": 14,
+          "minor": 2,
+          "total": 40
+        },
+        "rules": [
+          "aria-dialog-name (serious, 1)",
+          "color-contrast (serious, 22)",
+          "document-title (serious, 1)",
+          "heading-order (moderate, 1)",
+          "image-redundant-alt (minor, 2)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 12)"
+        ],
+        "ruleList": [
+          {
+            "id": "aria-dialog-name",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 22
+          },
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "image-redundant-alt",
+            "impact": "minor",
+            "nodes": 2
+          },
+          {
+            "id": "landmark-one-main",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "AXE-support",
+      "component": "axe",
+      "kind": "axe",
+      "title": "axe scan of /support",
+      "status": "not built",
+      "notes": [
+        "not built: /support returns 404"
+      ]
+    }
+  ],
+  "axe": {
+    "pages": {
+      "AXE-home": {
+        "title": "axe scan of /",
+        "status": "pass",
+        "url": "/",
+        "violations": {
+          "critical": 0,
+          "serious": 4,
+          "moderate": 1,
+          "minor": 0,
+          "total": 5
+        },
+        "nodes": {
+          "critical": 0,
+          "serious": 7,
+          "moderate": 2,
+          "minor": 0,
+          "total": 9
+        },
+        "rules": [
+          "aria-dialog-name (serious, 1)",
+          "color-contrast (serious, 4)",
+          "document-title (serious, 1)",
+          "nested-interactive (serious, 1)",
+          "region (moderate, 2)"
+        ],
+        "ruleList": [
+          {
+            "id": "aria-dialog-name",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 4
+          },
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "nested-interactive",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 2
+          }
+        ]
+      },
+      "AXE-markets": {
+        "title": "axe scan of /markets",
+        "status": "pass",
+        "url": "/markets",
+        "violations": {
+          "critical": 0,
+          "serious": 3,
+          "moderate": 3,
+          "minor": 0,
+          "total": 6
+        },
+        "nodes": {
+          "critical": 0,
+          "serious": 41,
+          "moderate": 7,
+          "minor": 0,
+          "total": 48
+        },
+        "rules": [
+          "aria-dialog-name (serious, 1)",
+          "color-contrast (serious, 39)",
+          "document-title (serious, 1)",
+          "heading-order (moderate, 1)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 5)"
+        ],
+        "ruleList": [
+          {
+            "id": "aria-dialog-name",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 39
+          },
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "landmark-one-main",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 5
+          }
+        ]
+      },
+      "AXE-pools": {
+        "title": "axe scan of /pools",
+        "status": "pass",
+        "url": "/pools",
+        "violations": {
+          "critical": 0,
+          "serious": 3,
+          "moderate": 3,
+          "minor": 1,
+          "total": 7
+        },
+        "nodes": {
+          "critical": 0,
+          "serious": 13,
+          "moderate": 6,
+          "minor": 1,
+          "total": 20
+        },
+        "rules": [
+          "aria-dialog-name (serious, 1)",
+          "color-contrast (serious, 11)",
+          "document-title (serious, 1)",
+          "empty-table-header (minor, 1)",
+          "heading-order (moderate, 1)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 4)"
+        ],
+        "ruleList": [
+          {
+            "id": "aria-dialog-name",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 11
+          },
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "empty-table-header",
+            "impact": "minor",
+            "nodes": 1
+          },
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "landmark-one-main",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 4
+          }
+        ]
+      },
+      "AXE-vault": {
+        "title": "axe scan of a /vault/ page",
+        "status": "pass",
+        "url": "/vault/sUSDe Bull",
+        "violations": {
+          "critical": 0,
+          "serious": 3,
+          "moderate": 3,
+          "minor": 1,
+          "total": 7
+        },
+        "nodes": {
+          "critical": 0,
+          "serious": 24,
+          "moderate": 14,
+          "minor": 2,
+          "total": 40
+        },
+        "rules": [
+          "aria-dialog-name (serious, 1)",
+          "color-contrast (serious, 22)",
+          "document-title (serious, 1)",
+          "heading-order (moderate, 1)",
+          "image-redundant-alt (minor, 2)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 12)"
+        ],
+        "ruleList": [
+          {
+            "id": "aria-dialog-name",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 22
+          },
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "nodes": 1
+          },
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "image-redundant-alt",
+            "impact": "minor",
+            "nodes": 2
+          },
+          {
+            "id": "landmark-one-main",
+            "impact": "moderate",
+            "nodes": 1
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": 12
+          }
+        ]
+      },
+      "AXE-support": {
+        "title": "axe scan of /support",
+        "status": "not built"
+      }
+    },
+    "violations": {
+      "critical": 0,
+      "serious": 13,
+      "moderate": 10,
+      "minor": 2,
+      "total": 25
+    },
+    "nodes": {
+      "critical": 0,
+      "serious": 85,
+      "moderate": 29,
+      "minor": 3,
+      "total": 117
+    },
+    "incomplete": [],
+    "ruleTable": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "pages": [
+          "/",
+          "/markets",
+          "/pools",
+          "/vault/sUSDe Bull"
+        ],
+        "nodes": 76
+      },
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "pages": [
+          "/",
+          "/markets",
+          "/pools",
+          "/vault/sUSDe Bull"
+        ],
+        "nodes": 4
+      },
+      {
+        "id": "document-title",
+        "impact": "serious",
+        "pages": [
+          "/",
+          "/markets",
+          "/pools",
+          "/vault/sUSDe Bull"
+        ],
+        "nodes": 4
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "pages": [
+          "/"
+        ],
+        "nodes": 1
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "pages": [
+          "/",
+          "/markets",
+          "/pools",
+          "/vault/sUSDe Bull"
+        ],
+        "nodes": 23
+      },
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "pages": [
+          "/markets",
+          "/pools",
+          "/vault/sUSDe Bull"
+        ],
+        "nodes": 3
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "pages": [
+          "/markets",
+          "/pools",
+          "/vault/sUSDe Bull"
+        ],
+        "nodes": 3
+      },
+      {
+        "id": "image-redundant-alt",
+        "impact": "minor",
+        "pages": [
+          "/vault/sUSDe Bull"
+        ],
+        "nodes": 2
+      },
+      {
+        "id": "empty-table-header",
+        "impact": "minor",
+        "pages": [
+          "/pools"
+        ],
+        "nodes": 1
+      }
+    ],
+    "uniqueRules": {
+      "critical": 0,
+      "serious": 4,
+      "moderate": 3,
+      "minor": 2,
+      "total": 9
+    }
+  },
+  "lines": {
+    "components/Dropdown.tsx": 124,
+    "components/vault-components/DepositWithdraw.tsx": 122,
+    "components/Table.tsx": 106,
+    "components/NavBar.tsx": 32,
+    "pages/markets/index.tsx": 53,
+    "components/markets-table/MarketTable.tsx": 90,
+    "components/markets-grid/MarketsGrid.tsx": 66,
+    "pages/support.tsx": null
+  },
+  "packages": {
+    "baselineRef": "main",
+    "added": [],
+    "removed": [],
+    "changed": []
+  }
+}

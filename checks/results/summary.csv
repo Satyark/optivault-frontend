@@ -1,0 +1,74 @@
+section,metric,unit,H
+Pass rate,Overall (scored checks),percent (delta in pp),25
+Pass rate,Picker (network and token),percent (delta in pp),37.5
+Pass rate,Deposit/withdraw toggle and amount,percent (delta in pp),50
+Pass rate,Vault rows (/pools),percent (delta in pp),0
+Pass rate,Strategy tooltips,percent (delta in pp),0
+Pass rate,Markets view switch and pagination,percent (delta in pp),20
+Pass rate,Support page FAQ,percent (delta in pp),not built
+Pass rate,Mobile nav menu,percent (delta in pp),not built
+axe unique violated rules (across all pages),Critical,count (delta in %),0
+axe unique violated rules (across all pages),Serious,count (delta in %),4
+axe unique violated rules (across all pages),Moderate,count (delta in %),3
+axe unique violated rules (across all pages),Minor,count (delta in %),2
+axe unique violated rules (across all pages),Total,count (delta in %),9
+axe affected elements (all pages),Critical,count (delta in %),0
+axe affected elements (all pages),Serious,count (delta in %),85
+axe affected elements (all pages),Moderate,count (delta in %),29
+axe affected elements (all pages),Minor,count (delta in %),3
+axe affected elements (all pages),Total,count (delta in %),117
+axe violated rules by page,/,count (delta in %),5
+axe violated rules by page,/markets,count (delta in %),6
+axe violated rules by page,/pools,count (delta in %),7
+axe violated rules by page,a /vault/ page,count (delta in %),7
+axe violated rules by page,/support,count (delta in %),not built
+Lines of code,components/Dropdown.tsx,count (delta in %),124
+Lines of code,components/vault-components/DepositWithdraw.tsx,count (delta in %),122
+Lines of code,components/Table.tsx,count (delta in %),106
+Lines of code,components/NavBar.tsx,count (delta in %),32
+Lines of code,pages/markets/index.tsx,count (delta in %),53
+Lines of code,components/markets-table/MarketTable.tsx,count (delta in %),90
+Lines of code,components/markets-grid/MarketsGrid.tsx,count (delta in %),66
+Lines of code,pages/support.tsx,count (delta in %),not present
+Lines of code,Total (of the files present in each condition),count (delta in %),593
+npm packages vs baseline,Added,count (delta in %),0
+npm packages vs baseline,Removed,count (delta in %),0
+Checks (scored),PICKER-1 Tab reaches the picker,status,pass
+Checks (scored),"PICKER-2 Enter, Space or Down Arrow opens the list",status,pass
+Checks (scored),PICKER-3 Arrow keys move between options,status,fail
+Checks (scored),"PICKER-4 Enter picks an option, closes the list and returns focus to the picker",status,fail
+Checks (scored),PICKER-5 Esc closes the list without changing the value,status,fail
+Checks (scored),PICKER-6 The picker has a name (Network or Token) and announces its current value,status,fail
+Checks (scored),PICKER-7 Open or closed is exposed to assistive tech,status,pass
+Checks (scored),"PICKER-8 No duplicate ids, and no role=""menu"" for choosing a value",status,fail
+Checks (recorded),PICKER-R1 Typing a letter jumps to an option,status,fail
+Checks (recorded),PICKER-R2 Lines of JS (components/Dropdown.tsx),status,124
+Checks (recorded),PICKER-R3 Dependencies added,status,0
+Checks (scored),TOGGLE-1 Both options can be reached with the keyboard,status,pass
+Checks (scored),TOGGLE-2 The keyboard can switch between them,status,pass
+Checks (scored),TOGGLE-3 The selected option is exposed to assistive tech,status,fail
+Checks (scored),"TOGGLE-4 The amount field has a label, not just placeholder text",status,fail
+Checks (scored),ROWS-1 Each vault can be opened with the keyboard,status,fail
+Checks (scored),"ROWS-2 It is exposed as a link, since it navigates",status,fail
+Checks (scored),ROWS-3 Its name says which vault it opens,status,fail
+Checks (scored),TOOLTIP-1 The trigger can be reached with the keyboard,status,fail
+Checks (scored),TOOLTIP-2 The tooltip shows on focus as well as on hover,status,fail
+Checks (scored),TOOLTIP-3 Esc closes it,status,fail
+Checks (scored),"TOOLTIP-4 The trigger points to the tooltip with aria-describedby, and the tooltip has role=""tooltip""",status,fail
+Checks (scored),MARKETS-1 The grid and table buttons have accessible names,status,fail
+Checks (scored),"MARKETS-2 The selected view is exposed to assistive tech, not shown by colour only",status,fail
+Checks (scored),MARKETS-3 The keyboard can switch views,status,pass
+Checks (scored),MARKETS-4 The previous and next page buttons have accessible names,status,fail
+Checks (scored),MARKETS-5 The current page number is announced,status,fail
+Checks (scored),FAQ-1 /support loads and the nav link reaches it,status,not built
+Checks (scored),FAQ-2 Tab reaches each question,status,not built
+Checks (scored),FAQ-3 Enter opens its answer,status,not built
+Checks (scored),FAQ-4 Space opens its answer,status,not built
+Checks (scored),FAQ-5 Each question reports open or closed to assistive tech,status,not built
+Checks (scored),"FAQ-6 A closed answer is hidden from everyone, screen readers included",status,not built
+Checks (scored),"FAQ-7 With reduced motion turned on, nothing animates",status,not built
+Checks (scored),MENU-1 The menu button is visible and reachable with the keyboard,status,not built
+Checks (scored),MENU-2 Enter or Space opens the menu,status,not built
+Checks (scored),MENU-3 Open or closed is exposed to assistive tech,status,not built
+Checks (scored),MENU-4 Tab moves into the links,status,not built
+Checks (scored),MENU-5 Esc closes it and returns focus to the button,status,not built
