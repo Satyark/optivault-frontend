@@ -3,7 +3,7 @@ import React from 'react';
 const NavFooter = () => {
   const options = [
     { name: 'Home', href: '/' },
-    { name: 'Deposit', href: '/deposit' },
+    { name: 'Markets', href: '/markets' },
     { name: 'Pools', href: '/pools' },
     { name: 'Support', href: '/support' },
   ];
