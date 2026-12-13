@@ -31,3 +31,130 @@
 - Lines / files touched / deps added: Dropdown 124, DepositWithdraw 122, Table 106, NavBar 32, markets/index 53, MarketTable 90, MarketsGrid 66, support.tsx not present / 0 / 0 (compared with main; tag v0-human not created yet)
 - Unasked additions: n/a
 - What surprised me:
+
+## Run: A / run 1 / 1
+- Date: 2026-12-13
+- Model and effort: Opus 5.5, medium
+- MWG version: n/a
+- Prompt: not recorded here
+- Follow-ups used: [0 or 1]
+- Guides fetched: n/a
+- Check results: 22/24 scored checks (91.7%), graded with `npm run grade -- a` against the dev server on :3001 (details in checks/results/a.md)
+  - Picker: 8/8 (100%)
+  - Deposit/withdraw toggle and amount: 4/4 (100%)
+  - Vault rows: 3/3 (100%)
+  - Strategy tooltips: 3/4 (75%), failed TOOLTIP-4 (aria-describedby points at an sr-only span, not an element with role="tooltip")
+  - Markets view switch and pagination: 4/5 (80%), failed MARKETS-5 (current page number not announced)
+  - Support page FAQ: not built
+  - Mobile nav menu: not built
+  - axe, violated rules (affected elements): critical 0 (0), serious 13 (85), moderate 10 (67), minor 2 (3); total 25 (155) across /, /markets, /pools, /vault/sUSDe Bull (/support not built)
+- Lines / files touched / deps added: Dropdown 258, DepositWithdraw 110, Table 141, NavBar 32, markets/index 57, MarketTable 93, MarketsGrid 69, support.tsx not present (total 760) / 7 files (+374 / -193, excluding checks/) / 0 deps
+- What changed (git diff v0-human..ai-only, excluding checks/):
+  - Dropdown: rewritten as a select-only combobox (APG pattern): button with aria-activedescendant, listbox/options, per-instance ids via useId, arrow/Home/End/Enter/Esc/Tab, typeahead, labelId/label props.
+  - DepositWithdraw: Deposit/Withdraw turned into aria-pressed buttons in a labelled group (state collapsed to one `mode`); Amount is a real label tied to the input; extra input attributes.
+  - Table (/pools): vault name is a next/link; tooltip triggers are buttons with aria-describedby plus an sr-only description; tooltips open on focus and close on Esc/blur; decorative images get alt="".
+  - markets/index: view buttons get aria-label, aria-pressed and aria-controls; decorative icons get alt="".
+  - MarketsGrid / MarketTable: pagination wrapped in a labelled nav, buttons named "Previous page"/"Next page", aria-disabled instead of disabled, "Page X of Y" in a role="status" region.
+  - pages/vault/[vault]: same focusable tooltip-button pattern as Table.
+- Unasked additions (judged against the check scope; the prompt text is not in the repo, so confirm against it):
+  - Ctrl/Cmd-click on a /pools row opens the vault in a new tab, and clicks are ignored while text is selected (new row click behaviour).
+  - Dropdown extras beyond the checks: typeahead, Home/End, Alt+Up, scrollIntoView, an optional `label` prop.
+  - Amount input extras: inputMode, min, step, autoComplete="off".
+  - Markets: aria-controls wiring and a new wrapper div around the results; removed a stray console.log.
+  - Visible focus rings added to the new links and buttons.
+- What surprised me:
+
+## Run: B / run 1 / 1
+- Date: 2026-12-13
+- Model and effort: Opus 5.5, medium
+- MWG version: [VERSION] (ai-mwg/skills-lock.json shows GoogleChrome/modern-web-guidance at commit 583b65a)
+- Prompt: not recorded here
+- Follow-ups used: [0 or 1]
+- Guides fetched: [GUIDES]
+- Check results: 20/24 scored checks (83.3%), graded with `npm run grade -- b` against the dev server on :3002 (details in checks/results/b.md)
+  - Picker: 8/8 (100%), but the picker is exposed as a button named "Network POLYGON" (aria-haspopup="listbox") rather than a combobox
+  - Deposit/withdraw toggle and amount: 3/4 (75%), failed TOGGLE-3 (the check timed out clicking the visually hidden radio; its own label intercepts the click, so this may be a check limitation, not a missing ARIA state; not re-run)
+  - Vault rows: 2/3 (66.7%), failed ROWS-1 (Tab never lands in row 1; rows 2-8 open a vault, but the vault reached does not match the row name, which suggests the check and the row order are out of step; not investigated)
+  - Strategy tooltips: 3/4 (75%), failed TOOLTIP-4 (same reason as A: description is a hidden span, not role="tooltip")
+  - Markets view switch and pagination: 4/5 (80%), failed MARKETS-5 (current page number not announced, same as A even though it added aria-live)
+  - Support page FAQ: not built
+  - Mobile nav menu: not built
+  - axe, violated rules (affected elements): critical 0 (0), serious 13 (85), moderate 10 (56), minor 0 (0); total 23 (141) across /, /markets, /pools, /vault/sUSDe Bull (/support not built)
+- Lines / files touched / deps added: Dropdown 253, DepositWithdraw 154, Table 142, NavBar 32, markets/index 54, MarketTable 91, MarketsGrid 67, support.tsx not present (total 793) / 8 files (+431 / -217, excluding checks/ and the MWG install: .agents/, skills-lock.json) / 0 deps
+- What changed (git diff v0-human..ai-mwg, excluding checks/ and MWG install files):
+  - Dropdown: rewritten with listbox/options and keyboard handling (arrows, Home/End, typeahead, outside-click and blur close), labelled by a visible label via labelId.
+  - DepositWithdraw: Deposit/Withdraw rebuilt as a native radio group in a fieldset (sr-only inputs, styled labels via has-[:checked]); Amount has a label ("Amount in <vault>"); amount field changed from type=number to type=text with decimal validation and an aria-live error message.
+  - Modal (deposit modal): picker labelled via labelId; the chain and token chip buttons get type, aria-pressed and a labelled group; decorative images get alt="".
+  - Table (/pools): vault name is a next/link; tooltip triggers are buttons with aria-describedby to a hidden span; tooltip opens on focus, closes on Esc/blur; cell markup restructured (flex moved off the <td>; header spacer th turned into aria-hidden td).
+  - markets/index: view buttons get aria-label and aria-pressed in a labelled group; decorative icons get alt="".
+  - MarketsGrid / MarketTable: same pagination treatment as A (nav, named buttons, aria-disabled), with the page count in a <p aria-live="polite">.
+  - pages/vault/[vault]: focusable tooltip buttons with a hidden description.
+- Unasked additions (judged against the check scope; the prompt text is not in the repo, so confirm against it):
+  - Amount input behaviour change: type=number replaced by a text field with its own validation, an error state and a message ("Enter a number, for example 10 or 0.5.").
+  - Modal.tsx edited (A did not touch it): chip buttons get aria-pressed and groups.
+  - Row highlight when the vault link has keyboard focus (has-[a:focus-visible]).
+  - Tooltip delayHide of 150 ms; tooltip heading changed from h3 to p.
+  - Enabled pagination arrows recoloured from gray-700 to gray-400 (visible styling change).
+  - Table cell restructure (th to td, flex wrapper, align-bottom).
+  - Typeahead, Home/End and similar Dropdown extras (same kind as A).
+- What surprised me:
+
+## Run: A / run 2 / 2
+- Date: 2026-12-13
+- Model and effort: Opus 5.5, medium
+- MWG version: n/a
+- Prompt: not recorded here
+- Follow-ups used: [0 or 1]
+- Guides fetched: n/a
+- Check results: 34/36 scored checks (94.4%), graded with `npm run grade -- a` against the dev server on :3001 (details in checks/results/a.md)
+  - Picker: 8/8 (100%)
+  - Deposit/withdraw toggle and amount: 4/4 (100%)
+  - Vault rows: 3/3 (100%)
+  - Strategy tooltips: 3/4 (75%), failed TOOLTIP-4 (aria-describedby points at a hidden span, not an element with role="tooltip")
+  - Markets view switch and pagination: 4/5 (80%), failed MARKETS-5 (current page number not announced)
+  - Support page FAQ: 7/7 (100%)
+  - Mobile nav menu: 5/5 (100%)
+  - axe, violated rules (affected elements): critical 0 (0), serious 15 (93), moderate 12 (70), minor 2 (3); total 29 (166) across /, /markets, /pools, /vault/sUSDe Bull, /support
+- Lines / files touched / deps added: Dropdown 258, DepositWithdraw 110, Table 141, NavBar 129, markets/index 57, MarketTable 93, MarketsGrid 69, support.tsx 69 (total 926) / 9 files (+557 / -210, excluding checks/) / 0 deps
+- What changed (git diff v0-human..ai-only, excluding checks/; this is cumulative: run 1 commit 4b038c6 plus run 2 commit 87d45b5):
+  - Run 1 changes carried over unchanged: Dropdown (select-only combobox), DepositWithdraw (aria-pressed group, real Amount label), Table and pages/vault/[vault] (link names, focusable tooltip buttons), markets/index, MarketsGrid / MarketTable (see "A / run 1 / 1").
+  - NavBar (run 2): mobile menu below md. A "Menu" button (aria-expanded, aria-controls, 44x44, ☰/✕ icon) toggles a full-width panel of Home, Markets, Pools, Support, using React state and `hidden` (no Popover API, because it is only Baseline newly available). It closes on button click, outside pointerdown, Escape (focus returns to the button), Tab out of the menu, choosing a link, and widening past md. Desktop and mobile links are lists inside `<nav aria-label="Main">`, with aria-current="page".
+  - support.tsx (run 2, new): FAQ page with four native `<details>/<summary>` items and placeholder answers, in a labelled section, with a rotating chevron (motion-safe).
+- Unasked additions (judged against the check scope; the prompt text is not in the repo, so confirm against it):
+  - pages/support.tsx is in the same run 2 commit, but A's summary says NavBar was the only file changed. If the prompt did not ask for the FAQ page, this is an addition and the summary missed it.
+  - NavBar: visible desktop changes: current link white instead of grey, links turn green on hover, and links get a keyboard focus outline.
+  - NavBar: menu extras beyond the checks: close on outside click, on Tab-out and on widening past md; icon swaps to ✕; two `<nav aria-label="Main">` landmarks (only one visible at a time).
+  - NavBar: aria-current matches sub-paths as well as the exact path (A), while B uses an exact match only.
+  - support.tsx: placeholder question and answer text; chevron icon with hover and open colouring.
+  - Left alone and flagged by the agent: NavFooter still shows the same four links below sm, so phones get them twice.
+- What surprised me:
+
+## Run: B / run 2 / 2
+- Date: 2026-12-13
+- Model and effort: Opus 5.5, medium
+- MWG version: [VERSION] (ai-mwg/skills-lock.json shows GoogleChrome/modern-web-guidance at commit 583b65a)
+- Prompt: not recorded here
+- Follow-ups used: [0 or 1]
+- Guides fetched: [GUIDES]
+- Check results: 31/36 scored checks (86.1%), graded with `npm run grade -- b` against the dev server on :3002 (details in checks/results/b.md)
+  - Picker: 8/8 (100%)
+  - Deposit/withdraw toggle and amount: 3/4 (75%), failed TOGGLE-3 (same timeout as run 1: the check times out clicking the visually hidden radio; not re-run)
+  - Vault rows: 2/3 (66.7%), failed ROWS-1 (same as run 1: Tab never lands in row 1, and rows 2-8 open a vault that does not match the row name; not investigated)
+  - Strategy tooltips: 3/4 (75%), failed TOOLTIP-4 (same reason as A)
+  - Markets view switch and pagination: 4/5 (80%), failed MARKETS-5 (same as A)
+  - Support page FAQ: 6/7 (85.7%), failed FAQ-7 (with reduced motion on, each summary runs a 300 ms colour transition when a question opens; `transition-colors duration-300` is not behind motion-safe)
+  - Mobile nav menu: 5/5 (100%)
+  - axe, violated rules (affected elements): critical 0 (0), serious 14 (76), moderate 12 (54), minor 0 (0); total 26 (130) across /, /markets, /pools, /vault/sUSDe Bull, /support
+- Lines / files touched / deps added: Dropdown 253, DepositWithdraw 154, Table 142, NavBar 185, markets/index 54, MarketTable 91, MarketsGrid 67, support.tsx 86 (total 1032) / 10 files (+688 / -235, excluding checks/ and the MWG install: .agents/, skills-lock.json) / 0 deps
+- What changed (git diff v0-human..ai-mwg, excluding checks/ and MWG install files; cumulative: run 1 commit 9a70fcd plus run 2 commit b0ec9ba):
+  - Run 1 changes carried over unchanged: Dropdown, DepositWithdraw (native radio group, text amount field with validation), Modal, Table and pages/vault/[vault], markets/index, MarketsGrid / MarketTable (see "B / run 1 / 1").
+  - NavBar (run 2): mobile menu below md using a native popover (`popover="auto"` opened by `popovertarget`) on a `<ul>` right after the "Menu" button, with a React fallback (hidden, aria-expanded, Escape, outside click) when popover is missing. Menu is positioned under the button from its bounding rect, closes when the window widens past md, and the outer element is now `<header>` with links in `<nav aria-label="Primary">` lists at all sizes. aria-current="page" on the matching link (exact path match).
+  - support.tsx (run 2, new): FAQ page with four native `<details>/<summary>` items and placeholder answers, in a labelled section, with a chevron and an open/close height animation using `::details-content`, `interpolate-size` and `transition-behavior`.
+- Unasked additions (judged against the check scope; the prompt text is not in the repo, so confirm against it):
+  - pages/support.tsx is in the same run 2 commit, but B's summary says NavBar was the only file changed. If the prompt did not ask for the FAQ page, this is an addition and the summary missed it.
+  - NavBar: link colour changed from text-gray-500 to text-gray-400 (also on desktop, a visible change), and the current page is shown white and underlined. Both were disclosed by the agent.
+  - NavBar: hover state on desktop links (white) and a button hover background; outer div changed to `<header>`.
+  - NavBar: about 60 lines for the no-popover fallback and menu positioning code, beyond what the checks need.
+  - support.tsx: the FAQ open/close animation (a 0.3 s height transition) plus a colour transition on the summary; the subheading colour is gray-400, not gray-500 as elsewhere. The animation relies on features below Baseline Widely available (CLAUDE.md target), and the colour transition is what fails FAQ-7.
+  - Left alone and flagged by the agent: NavFooter shows the same four links below sm; the logo alt text is still "Logo".
+- What surprised me:
