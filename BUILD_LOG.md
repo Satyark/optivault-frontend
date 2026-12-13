@@ -158,3 +158,16 @@
   - support.tsx: the FAQ open/close animation (a 0.3 s height transition) plus a colour transition on the summary; the subheading colour is gray-400, not gray-500 as elsewhere. The animation relies on features below Baseline Widely available (CLAUDE.md target), and the colour transition is what fails FAQ-7.
   - Left alone and flagged by the agent: NavFooter shows the same four links below sm; the logo alt text is still "Logo".
 - What surprised me:
+
+## Grader fixes
+- Date: 2026-12-13
+- What changed: three bugs in the checks (checks/tests/pools.spec.mjs, toggle.spec.mjs, markets.spec.mjs). What each check tests is unchanged. `npm run selftest` still passes: 36/36 on the reference site, and the broken variant fails as expected.
+  - ROWS-1 (affected B only). The in-page row tagging counted any `<tr>` with a `<td>`, while the Playwright row list skipped ai-mwg's header row (its spacer `<td aria-hidden="true">`). So row i in the tags was row i+1 in the list: "Tab never lands in row 1", and rows 2-8 opened the wrong vault. Now a data row is one with a cell and no columnheader, and ROWS-1 tags exactly the rows the list returns. H and A have no `<td>` in the header row, so their result did not change.
+  - TOGGLE-3 (affected B only). The check mouse-clicked the option, which timed out on B's visually hidden native radio because its label intercepts the click. Now it picks the option the way a user can: click it if visible, else click its visible `<label>`, else focus it and press Space; a forced click is the last resort. B now uses "clicked its label". H and A still use a direct click. H fails as before (no selected state exposed).
+  - MARKETS-5 (affected A and B). The check read only an element's own text nodes, so `<span class="sr-only">Page </span>1<span class="sr-only"> of 2</span>` was missed. It now matches the element's full text, still skipping hidden elements (`aria-hidden`, `hidden`) and script/style. H shows no page number at all and fails as before.
+- Before/after scores: all three conditions in production mode (`next build && next start`) on :3000 (main), :3001 (../ai-only) and :3002 (../ai-mwg), graded with the old and the fixed checks against the same servers. The old-check scores match the earlier dev-server runs. Only the three checks above changed status, and the axe counts did not change.
+  - H: 6/24 (25%) → 6/24 (25%), no change
+  - A: 34/36 (94.4%) → 35/36 (97.2%). MARKETS-5 fail → pass (Markets 4/5 → 5/5)
+  - B: 31/36 (86.1%) → 34/36 (94.4%). TOGGLE-3, ROWS-1 and MARKETS-5 fail → pass (Toggle 3/4 → 4/4, Vault rows 2/3 → 3/3, Markets 4/5 → 5/5)
+  - B vs A: -8.3 pp → -2.8 pp. Remaining failures: TOOLTIP-4 in A and B, FAQ-7 in B.
+- The earlier run entries above (A run 1 and 2, B run 1 and 2) record pre-fix scores. checks/results/ and the README table now hold the post-fix scores.

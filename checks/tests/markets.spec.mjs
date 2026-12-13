@@ -165,11 +165,23 @@ async function currentPageExposed(page, n) {
       if (v && v !== 'false' && !hidden(el) && num.test(t)) return `aria-current="${v}" on "${t.trim()}"`;
     }
     const re = new RegExp(`\\bpage\\s*${n}\\b`, 'i');
+    // Full text of an element and its descendants (so "<span>Page </span>1" counts),
+    // leaving out hidden descendants and non-rendered elements.
+    const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE']);
+    const fullText = (el) => [...el.childNodes].map((c) => {
+      if (c.nodeType === 3) return c.textContent;
+      if (c.nodeType !== 1 || SKIP.has(c.tagName) || c.matches('[aria-hidden="true"], [hidden]')) return '';
+      return fullText(c);
+    }).join('');
     for (const el of document.querySelectorAll('body *')) {
-      if (hidden(el)) continue;
-      const own = [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join(' ');
+      if (hidden(el) || SKIP.has(el.tagName)) continue;
       const label = el.getAttribute('aria-label') || '';
-      if (re.test(own) || re.test(label)) return `text "${(re.test(label) ? label : own).trim().slice(0, 40)}"`;
+      if (re.test(label)) return `text "${label.trim().slice(0, 40)}"`;
+      const text = fullText(el).replace(/\s+/g, ' ');
+      // Report the innermost element whose own subtree holds the match.
+      if (re.test(text) && ![...el.children].some((c) => !hidden(c) && re.test(fullText(c).replace(/\s+/g, ' ')))) {
+        return `text "${text.trim().slice(0, 40)}"`;
+      }
     }
     return null;
   }, n);

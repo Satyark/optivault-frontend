@@ -1,14 +1,14 @@
 {
   "condition": "a",
   "playwrightExitCode": 1,
-  "date": "2026-12-13T14:24:12.751Z",
+  "date": "2026-12-13T17:56:27.745Z",
   "baseUrl": "http://localhost:3001",
   "targetDir": "/Users/satyarksharma/Documents/Apps/ai-only",
   "vaultPath": "/vault/sUSDe%20Bull",
   "overall": {
-    "passed": 34,
+    "passed": 35,
     "total": 36,
-    "percent": 94.4
+    "percent": 97.2
   },
   "components": {
     "picker": {
@@ -49,9 +49,9 @@
     },
     "markets": {
       "name": "Markets view switch and pagination",
-      "passed": 4,
+      "passed": 5,
       "total": 5,
-      "percent": 80,
+      "percent": 100,
       "notBuilt": false,
       "notRun": false,
       "notCounted": 0
@@ -236,6 +236,7 @@
       "title": "The selected option is exposed to assistive tech",
       "status": "pass",
       "notes": [
+        "chose withdraw: clicked it",
         "PASS initial state — Deposit=true, Withdraw=false",
         "PASS after choosing withdraw — Deposit=false, Withdraw=true"
       ]
@@ -394,12 +395,12 @@
       "component": "markets",
       "kind": "scored",
       "title": "The current page number is announced",
-      "status": "fail",
+      "status": "pass",
       "notes": [
-        "FAIL grid view: page 1 — current page number not announced",
-        "FAIL grid view: page 2 — current page number not announced",
-        "FAIL table view: page 1 — current page number not announced",
-        "FAIL table view: page 2 — current page number not announced"
+        "PASS grid view: page 1 — text \"Page 1 of 2\"",
+        "PASS grid view: page 2 — text \"Page 2 of 2\"",
+        "PASS table view: page 1 — text \"Page 1 of 5\"",
+        "PASS table view: page 2 — text \"Page 2 of 5\""
       ]
     },
     {

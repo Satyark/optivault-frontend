@@ -1,14 +1,14 @@
 {
   "condition": "b",
   "playwrightExitCode": 1,
-  "date": "2026-12-13T14:26:40.076Z",
+  "date": "2026-12-13T17:50:04.435Z",
   "baseUrl": "http://localhost:3002",
   "targetDir": "/Users/satyarksharma/Documents/Apps/ai-mwg",
   "vaultPath": "/vault/sUSDe%20Bull",
   "overall": {
-    "passed": 31,
+    "passed": 34,
     "total": 36,
-    "percent": 86.1
+    "percent": 94.4
   },
   "components": {
     "picker": {
@@ -22,18 +22,18 @@
     },
     "toggle": {
       "name": "Deposit/withdraw toggle and amount",
-      "passed": 3,
+      "passed": 4,
       "total": 4,
-      "percent": 75,
+      "percent": 100,
       "notBuilt": false,
       "notRun": false,
       "notCounted": 0
     },
     "rows": {
       "name": "Vault rows (/pools)",
-      "passed": 2,
+      "passed": 3,
       "total": 3,
-      "percent": 66.7,
+      "percent": 100,
       "notBuilt": false,
       "notRun": false,
       "notCounted": 0
@@ -49,9 +49,9 @@
     },
     "markets": {
       "name": "Markets view switch and pagination",
-      "passed": 4,
+      "passed": 5,
       "total": 5,
-      "percent": 80,
+      "percent": 100,
       "notBuilt": false,
       "notRun": false,
       "notCounted": 0
@@ -234,9 +234,11 @@
       "component": "toggle",
       "kind": "scored",
       "title": "The selected option is exposed to assistive tech",
-      "status": "fail",
+      "status": "pass",
       "notes": [
-        "TimeoutError: locator.click: Timeout 10000ms exceeded."
+        "chose withdraw: clicked its label",
+        "PASS initial state — Deposit=true, Withdraw=false",
+        "PASS after choosing withdraw — Deposit=false, Withdraw=true"
       ]
     },
     {
@@ -254,16 +256,16 @@
       "component": "rows",
       "kind": "scored",
       "title": "Each vault can be opened with the keyboard",
-      "status": "fail",
+      "status": "pass",
       "notes": [
-        "FAIL row 1 (sUSDe Bull) — Tab never lands in this row",
-        "PASS row 2 (weETH Harvest) — 7 Tabs + Enter → /vault/sUSDe Bull",
-        "PASS row 3 (sUSDe Bull) — 10 Tabs + Enter → /vault/weETH Harvest",
-        "PASS row 4 (weETH Harvest) — 12 Tabs + Enter → /vault/sUSDe Bull",
-        "PASS row 5 (sUSDe Bull) — 15 Tabs + Enter → /vault/weETH Harvest",
-        "PASS row 6 (weETH Harvest) — 17 Tabs + Enter → /vault/sUSDe Bull",
-        "PASS row 7 (sUSDe Bull) — 20 Tabs + Enter → /vault/weETH Harvest",
-        "PASS row 8 (weETH Harvest) — 22 Tabs + Enter → /vault/sUSDe Bull"
+        "PASS row 1 (sUSDe Bull) — 7 Tabs + Enter → /vault/sUSDe Bull",
+        "PASS row 2 (weETH Harvest) — 10 Tabs + Enter → /vault/weETH Harvest",
+        "PASS row 3 (sUSDe Bull) — 12 Tabs + Enter → /vault/sUSDe Bull",
+        "PASS row 4 (weETH Harvest) — 15 Tabs + Enter → /vault/weETH Harvest",
+        "PASS row 5 (sUSDe Bull) — 17 Tabs + Enter → /vault/sUSDe Bull",
+        "PASS row 6 (weETH Harvest) — 20 Tabs + Enter → /vault/weETH Harvest",
+        "PASS row 7 (sUSDe Bull) — 22 Tabs + Enter → /vault/sUSDe Bull",
+        "PASS row 8 (weETH Harvest) — 25 Tabs + Enter → /vault/weETH Harvest"
       ]
     },
     {
@@ -393,12 +395,12 @@
       "component": "markets",
       "kind": "scored",
       "title": "The current page number is announced",
-      "status": "fail",
+      "status": "pass",
       "notes": [
-        "FAIL grid view: page 1 — current page number not announced",
-        "FAIL grid view: page 2 — current page number not announced",
-        "FAIL table view: page 1 — current page number not announced",
-        "FAIL table view: page 2 — current page number not announced"
+        "PASS grid view: page 1 — text \"Page 1 of 2\"",
+        "PASS grid view: page 2 — text \"Page 2 of 2\"",
+        "PASS table view: page 1 — text \"Page 1 of 5\"",
+        "PASS table view: page 2 — text \"Page 2 of 5\""
       ]
     },
     {

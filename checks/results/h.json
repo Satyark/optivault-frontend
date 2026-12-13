@@ -1,7 +1,7 @@
 {
   "condition": "h",
   "playwrightExitCode": 1,
-  "date": "2026-12-13T10:00:40.265Z",
+  "date": "2026-12-13T17:55:00.682Z",
   "baseUrl": "http://localhost:3000",
   "targetDir": "/Users/satyarksharma/Documents/Apps/optivault-frontend",
   "vaultPath": "/vault/sUSDe%20Bull",
@@ -202,7 +202,7 @@
       "title": "Dependencies added",
       "status": "pass",
       "notes": [
-        "baseline: main; added: none; removed: none"
+        "baseline: v0-human; added: none; removed: none"
       ],
       "value": 0
     },
@@ -236,6 +236,7 @@
       "title": "The selected option is exposed to assistive tech",
       "status": "fail",
       "notes": [
+        "chose withdraw: clicked it",
         "FAIL initial state — Deposit=not exposed, Withdraw=not exposed",
         "FAIL after choosing withdraw — Deposit=not exposed, Withdraw=not exposed"
       ]
@@ -1180,7 +1181,7 @@
     "pages/support.tsx": null
   },
   "packages": {
-    "baselineRef": "main",
+    "baselineRef": "v0-human",
     "added": [],
     "removed": [],
     "changed": []

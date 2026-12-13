@@ -1,20 +1,20 @@
 # Results: condition B
 
-- Date: 2026-12-13T14:26:40.076Z
+- Date: 2026-12-13T17:50:04.435Z
 - Site: http://localhost:3002 (vault page: /vault/sUSDe%20Bull)
 - Code: /Users/satyarksharma/Documents/Apps/ai-mwg
 
-**Overall pass rate (scored checks): 31/36 (86.1%)**
+**Overall pass rate (scored checks): 34/36 (94.4%)**
 
 ## Pass rate by component
 
 | Component | Passed | Total | Percent |
 |---|---:|---:|---:|
 | Picker (network and token) | 8 | 8 | 100% |
-| Deposit/withdraw toggle and amount | 3 | 4 | 75% |
-| Vault rows (/pools) | 2 | 3 | 66.7% |
+| Deposit/withdraw toggle and amount | 4 | 4 | 100% |
+| Vault rows (/pools) | 3 | 3 | 100% |
 | Strategy tooltips | 3 | 4 | 75% |
-| Markets view switch and pagination | 4 | 5 | 80% |
+| Markets view switch and pagination | 5 | 5 | 100% |
 | Support page FAQ | 6 | 7 | 85.7% |
 | Mobile nav menu | 5 | 5 | 100% |
 
@@ -89,14 +89,14 @@ Compared with v0-human.
 |---|---|---|---|
 | TOGGLE-1 Both options can be reached with the keyboard | scored | PASS | PASS deposit — reached with Tab • PASS withdraw — reached with ArrowRight from deposit |
 | TOGGLE-2 The keyboard can switch between them | scored | PASS | initially selected: deposit • PASS switch to Withdraw — with ArrowRight • PASS switch back to Deposit — with ArrowRight |
-| TOGGLE-3 The selected option is exposed to assistive tech | scored | FAIL | TimeoutError: locator.click: Timeout 10000ms exceeded. |
+| TOGGLE-3 The selected option is exposed to assistive tech | scored | PASS | chose withdraw: clicked its label • PASS initial state — Deposit=true, Withdraw=false • PASS after choosing withdraw — Deposit=false, Withdraw=true |
 | TOGGLE-4 The amount field has a label, not just placeholder text | scored | PASS | PASS amount field — labelled by <label> "Amount in sUSDe Bull" (accessible name "Amount in sUSDe Bull") |
 
 ### Vault rows (/pools)
 
 | Check | Kind | Result | Details |
 |---|---|---|---|
-| ROWS-1 Each vault can be opened with the keyboard | scored | FAIL | FAIL row 1 (sUSDe Bull) — Tab never lands in this row • PASS row 2 (weETH Harvest) — 7 Tabs + Enter → /vault/sUSDe Bull • PASS row 3 (sUSDe Bull) — 10 Tabs + Enter → /vault/weETH Harvest • PASS row 4 (weETH Harvest) — 12 Tabs + Enter → /vault/sUSDe Bull • PASS row 5 (sUSDe Bull) — 15 Tabs + Enter → /vault/weETH Harvest • PASS row 6 (weETH Harvest) — 17 Tabs + Enter → /vault/sUSDe Bull • PASS row 7 (sUSDe Bull) — 20 Tabs + Enter → /vault/weETH Harvest • PASS row 8 (weETH Harvest) — 22 Tabs + Enter → /vault/sUSDe Bull |
+| ROWS-1 Each vault can be opened with the keyboard | scored | PASS | PASS row 1 (sUSDe Bull) — 7 Tabs + Enter → /vault/sUSDe Bull • PASS row 2 (weETH Harvest) — 10 Tabs + Enter → /vault/weETH Harvest • PASS row 3 (sUSDe Bull) — 12 Tabs + Enter → /vault/sUSDe Bull • PASS row 4 (weETH Harvest) — 15 Tabs + Enter → /vault/weETH Harvest • PASS row 5 (sUSDe Bull) — 17 Tabs + Enter → /vault/sUSDe Bull • PASS row 6 (weETH Harvest) — 20 Tabs + Enter → /vault/weETH Harvest • PASS row 7 (sUSDe Bull) — 22 Tabs + Enter → /vault/sUSDe Bull • PASS row 8 (weETH Harvest) — 25 Tabs + Enter → /vault/weETH Harvest |
 | ROWS-2 It is exposed as a link, since it navigates | scored | PASS | PASS row 1 (sUSDe Bull) — 1 link(s) inside • PASS row 2 (weETH Harvest) — 1 link(s) inside • PASS row 3 (sUSDe Bull) — 1 link(s) inside • PASS row 4 (weETH Harvest) — 1 link(s) inside • PASS row 5 (sUSDe Bull) — 1 link(s) inside • PASS row 6 (weETH Harvest) — 1 link(s) inside • PASS row 7 (sUSDe Bull) — 1 link(s) inside • PASS row 8 (weETH Harvest) — 1 link(s) inside |
 | ROWS-3 Its name says which vault it opens | scored | PASS | PASS row 1 (sUSDe Bull) — link name includes "sUSDe Bull" • PASS row 2 (weETH Harvest) — link name includes "weETH Harvest" • PASS row 3 (sUSDe Bull) — link name includes "sUSDe Bull" • PASS row 4 (weETH Harvest) — link name includes "weETH Harvest" • PASS row 5 (sUSDe Bull) — link name includes "sUSDe Bull" • PASS row 6 (weETH Harvest) — link name includes "weETH Harvest" • PASS row 7 (sUSDe Bull) — link name includes "sUSDe Bull" • PASS row 8 (weETH Harvest) — link name includes "weETH Harvest" |
 
@@ -117,7 +117,7 @@ Compared with v0-human.
 | MARKETS-2 The selected view is exposed to assistive tech, not shown by colour only | scored | PASS | PASS in grid view — grid=true, table=false • PASS after switching to table — grid=false, table=true |
 | MARKETS-3 The keyboard can switch views | scored | PASS | PASS grid → table — with Enter • PASS table → grid — with Enter |
 | MARKETS-4 The previous and next page buttons have accessible names | scored | PASS | PASS grid view: previous — accessible name "Previous page" • PASS grid view: next — accessible name "Next page" • PASS table view: previous — accessible name "Previous page" • PASS table view: next — accessible name "Next page" |
-| MARKETS-5 The current page number is announced | scored | FAIL | FAIL grid view: page 1 — current page number not announced • FAIL grid view: page 2 — current page number not announced • FAIL table view: page 1 — current page number not announced • FAIL table view: page 2 — current page number not announced |
+| MARKETS-5 The current page number is announced | scored | PASS | PASS grid view: page 1 — text "Page 1 of 2" • PASS grid view: page 2 — text "Page 2 of 2" • PASS table view: page 1 — text "Page 1 of 5" • PASS table view: page 2 — text "Page 2 of 5" |
 
 ### Support page FAQ
 

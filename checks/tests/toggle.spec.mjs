@@ -97,6 +97,29 @@ check('TOGGLE-2', async ({ page, r }) => {
   ]);
 });
 
+/**
+ * Choose an option the way a user can: click it if it is visible, else click its visible
+ * <label>, else focus it and press Space. A forced click is the last resort, used only when
+ * none of those can be done. Returns how it was chosen.
+ */
+async function choose(page, loc) {
+  if (await loc.evaluate((el) => window.__checks.isVisible(el))) {
+    try { await loc.click({ timeout: 3000 }); return 'clicked it'; } catch { /* covered by another element */ }
+  }
+  const hasLabel = await loc.evaluate((el) => {
+    const C = window.__checks;
+    const label = [...(el.labels || [])].find((l) => C.isVisible(l));
+    return C.tag(label ? [label] : [], 'data-checks-label') > 0;
+  });
+  if (hasLabel) {
+    try { await page.locator('[data-checks-label]').click({ timeout: 3000 }); return 'clicked its label'; } catch { /* fall through */ }
+  }
+  await loc.focus().catch(() => {});
+  if (await hasFocus(loc)) { await page.keyboard.press('Space'); return 'focused it and pressed Space'; }
+  await loc.click({ force: true });
+  return 'forced click (no visible control, label or focus)';
+}
+
 check('TOGGLE-3', async ({ page, r }) => {
   const t = await findToggle(page, r);
   if (!t.deposit || !t.withdraw) return r.assertAll([{ label: 'toggle', ok: false, why: 'one of the options is missing' }]);
@@ -104,7 +127,7 @@ check('TOGGLE-3', async ({ page, r }) => {
   const s0 = await state();
   const initialOk = (s0.d === 'true') !== (s0.w === 'true');
   const pick = s0.w === 'true' ? 'deposit' : 'withdraw';
-  await t[pick].click();
+  r.note(`chose ${pick}: ${await choose(page, t[pick])}`);
   await page.waitForTimeout(150);
   const s1 = await state();
   const afterOk = pick === 'withdraw' ? s1.w === 'true' && s1.d !== 'true' : s1.d === 'true' && s1.w !== 'true';

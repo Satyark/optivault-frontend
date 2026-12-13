@@ -4,10 +4,17 @@ import { activeDescription, check, escapeRegExp, hasFocus, markSeen, open, poll,
 
 // ------------------------------------------------------------------ vault rows
 
-/** Each vault on /pools: { name, loc }. Table rows if there is a table, else links to /vault/. */
+/**
+ * Each vault on /pools: { name, loc }. Table data rows if there is a table, else links to /vault/.
+ * A data row has a cell and no column header, so a header row is never counted, even one
+ * that contains a <td>.
+ */
 async function vaultRows(page, r) {
   await open(page, '/pools');
-  const rows = page.getByRole('row').filter({ has: page.getByRole('cell') }).filter({ visible: true });
+  const rows = page.getByRole('row')
+    .filter({ has: page.getByRole('cell') })
+    .filter({ hasNot: page.getByRole('columnheader') })
+    .filter({ visible: true });
   const n = await rows.count();
   const out = [];
   for (let i = 0; i < n; i++) {
@@ -30,14 +37,11 @@ async function vaultRows(page, r) {
 }
 
 check('ROWS-1', async ({ page, r }) => {
-  let rows = await vaultRows(page, r);
+  const rows = await vaultRows(page, r);
+  // Tag exactly the elements vaultRows() returned, so data-checks-row="i" is rows[i].
+  await page.evaluate(() => window.__checks.tag([], 'data-checks-row'));
+  for (let i = 0; i < rows.length; i++) await rows[i].loc.evaluate((el, i) => el.setAttribute('data-checks-row', String(i)), i);
   // One pass through the Tab order: which presses land inside which row.
-  await page.evaluate(() => {
-    const C = window.__checks;
-    const rows = [...document.querySelectorAll('tr, [role=row]')]
-      .filter((tr) => tr.querySelector('td, [role=cell], [role=gridcell]') && C.isVisible(tr));
-    C.tag(rows.length ? rows : [...document.querySelectorAll('a[href*="/vault/"]')].filter((a) => C.isVisible(a)), 'data-checks-row');
-  });
   const stops = new Map();
   for (let i = 1; i <= 150; i++) {
     await page.keyboard.press('Tab');

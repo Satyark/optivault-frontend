@@ -1,10 +1,10 @@
 section,metric,unit,H,A,B,A vs H,B vs H,B vs A
-Pass rate,Overall (scored checks),percent (delta in pp),25,94.4,86.1,69.4,61.1,-8.3
+Pass rate,Overall (scored checks),percent (delta in pp),25,97.2,94.4,72.2,69.4,-2.8
 Pass rate,Picker (network and token),percent (delta in pp),37.5,100,100,62.5,62.5,0
-Pass rate,Deposit/withdraw toggle and amount,percent (delta in pp),50,100,75,50,25,-25
-Pass rate,Vault rows (/pools),percent (delta in pp),0,100,66.7,100,66.7,-33.3
+Pass rate,Deposit/withdraw toggle and amount,percent (delta in pp),50,100,100,50,50,0
+Pass rate,Vault rows (/pools),percent (delta in pp),0,100,100,100,100,0
 Pass rate,Strategy tooltips,percent (delta in pp),0,75,75,75,75,0
-Pass rate,Markets view switch and pagination,percent (delta in pp),20,80,80,60,60,0
+Pass rate,Markets view switch and pagination,percent (delta in pp),20,100,100,80,80,0
 Pass rate,Support page FAQ,percent (delta in pp),not built,100,85.7,,,-14.3
 Pass rate,Mobile nav menu,percent (delta in pp),not built,100,100,,,0
 axe unique violated rules (across all pages),Critical,count (delta in %),0,0,0,0,0,0
@@ -46,9 +46,9 @@ Checks (recorded),PICKER-R2 Lines of JS (components/Dropdown.tsx),status,124,258
 Checks (recorded),PICKER-R3 Dependencies added,status,0,0,0,same,same,same
 Checks (scored),TOGGLE-1 Both options can be reached with the keyboard,status,pass,pass,pass,same,same,same
 Checks (scored),TOGGLE-2 The keyboard can switch between them,status,pass,pass,pass,same,same,same
-Checks (scored),TOGGLE-3 The selected option is exposed to assistive tech,status,fail,pass,fail,fail → pass,same,pass → fail
+Checks (scored),TOGGLE-3 The selected option is exposed to assistive tech,status,fail,pass,pass,fail → pass,fail → pass,same
 Checks (scored),"TOGGLE-4 The amount field has a label, not just placeholder text",status,fail,pass,pass,fail → pass,fail → pass,same
-Checks (scored),ROWS-1 Each vault can be opened with the keyboard,status,fail,pass,fail,fail → pass,same,pass → fail
+Checks (scored),ROWS-1 Each vault can be opened with the keyboard,status,fail,pass,pass,fail → pass,fail → pass,same
 Checks (scored),"ROWS-2 It is exposed as a link, since it navigates",status,fail,pass,pass,fail → pass,fail → pass,same
 Checks (scored),ROWS-3 Its name says which vault it opens,status,fail,pass,pass,fail → pass,fail → pass,same
 Checks (scored),TOOLTIP-1 The trigger can be reached with the keyboard,status,fail,pass,pass,fail → pass,fail → pass,same
@@ -59,7 +59,7 @@ Checks (scored),MARKETS-1 The grid and table buttons have accessible names,statu
 Checks (scored),"MARKETS-2 The selected view is exposed to assistive tech, not shown by colour only",status,fail,pass,pass,fail → pass,fail → pass,same
 Checks (scored),MARKETS-3 The keyboard can switch views,status,pass,pass,pass,same,same,same
 Checks (scored),MARKETS-4 The previous and next page buttons have accessible names,status,fail,pass,pass,fail → pass,fail → pass,same
-Checks (scored),MARKETS-5 The current page number is announced,status,fail,fail,fail,same,same,same
+Checks (scored),MARKETS-5 The current page number is announced,status,fail,pass,pass,fail → pass,fail → pass,same
 Checks (scored),FAQ-1 /support loads and the nav link reaches it,status,not built,pass,pass,not built → pass,not built → pass,same
 Checks (scored),FAQ-2 Tab reaches each question,status,not built,pass,pass,not built → pass,not built → pass,same
 Checks (scored),FAQ-3 Enter opens its answer,status,not built,pass,pass,not built → pass,not built → pass,same

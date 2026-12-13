@@ -1,6 +1,6 @@
 # Results: condition H
 
-- Date: 2026-12-13T10:00:40.265Z
+- Date: 2026-12-13T17:55:00.682Z
 - Site: http://localhost:3000 (vault page: /vault/sUSDe%20Bull)
 - Code: /Users/satyarksharma/Documents/Apps/optivault-frontend
 
@@ -62,7 +62,7 @@ Each cell: violated rules (affected elements in brackets).
 
 ## npm packages
 
-Compared with main.
+Compared with v0-human.
 
 - Added (0): none
 - Removed (0): none
@@ -83,7 +83,7 @@ Compared with main.
 | PICKER-8 No duplicate ids, and no role="menu" for choosing a value | scored | FAIL | FAIL deposit modal › Network — duplicate ids: options-menu; menu roles used: menuitem, menu (aria-haspopup="true") • FAIL deposit modal › Token — duplicate ids: options-menu; menu roles used: menuitem, menu (aria-haspopup="true") • FAIL vault page › Network — menu roles used: menuitem, menu (aria-haspopup="true") |
 | PICKER-R1 Typing a letter jumps to an option | recorded | FAIL | FAIL deposit modal › Network — typing "a" did not move to an option starting with it (active: none) • FAIL deposit modal › Token — typing "u" did not move to an option starting with it (active: none) • FAIL vault page › Network — typing "a" did not move to an option starting with it (active: none) |
 | PICKER-R2 Lines of JS (components/Dropdown.tsx) | recorded | 124 | 124 lines in components/Dropdown.tsx |
-| PICKER-R3 Dependencies added | recorded | 0 | baseline: main; added: none; removed: none |
+| PICKER-R3 Dependencies added | recorded | 0 | baseline: v0-human; added: none; removed: none |
 
 ### Deposit/withdraw toggle and amount
 
@@ -91,7 +91,7 @@ Compared with main.
 |---|---|---|---|
 | TOGGLE-1 Both options can be reached with the keyboard | scored | PASS | PASS deposit — reached with Tab • PASS withdraw — reached with Tab |
 | TOGGLE-2 The keyboard can switch between them | scored | PASS | initially selected: deposit • PASS switch to Withdraw — with Enter • PASS switch back to Deposit — with Enter |
-| TOGGLE-3 The selected option is exposed to assistive tech | scored | FAIL | FAIL initial state — Deposit=not exposed, Withdraw=not exposed • FAIL after choosing withdraw — Deposit=not exposed, Withdraw=not exposed |
+| TOGGLE-3 The selected option is exposed to assistive tech | scored | FAIL | chose withdraw: clicked it • FAIL initial state — Deposit=not exposed, Withdraw=not exposed • FAIL after choosing withdraw — Deposit=not exposed, Withdraw=not exposed |
 | TOGGLE-4 The amount field has a label, not just placeholder text | scored | FAIL | FAIL amount field — no label; accessible name "0 sUSDe Bull" comes from placeholder "0 sUSDe Bull" |
 
 ### Vault rows (/pools)

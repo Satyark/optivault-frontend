@@ -56,12 +56,12 @@ Pass rates count scored checks only. Checks for components that do not exist in 
 
 | Metric | H | A | B | A vs H | B vs H | B vs A |
 |---|---:|---:|---:|---:|---:|---:|
-| Overall (scored checks) | 6/24 (25%) | 34/36 (94.4%) | 31/36 (86.1%) | +69.4 pp | +61.1 pp | -8.3 pp |
+| Overall (scored checks) | 6/24 (25%) | 35/36 (97.2%) | 34/36 (94.4%) | +72.2 pp | +69.4 pp | -2.8 pp |
 | Picker (network and token) | 3/8 (37.5%) | 8/8 (100%) | 8/8 (100%) | +62.5 pp | +62.5 pp | 0 pp |
-| Deposit/withdraw toggle and amount | 2/4 (50%) | 4/4 (100%) | 3/4 (75%) | +50 pp | +25 pp | -25 pp |
-| Vault rows (/pools) | 0/3 (0%) | 3/3 (100%) | 2/3 (66.7%) | +100 pp | +66.7 pp | -33.3 pp |
+| Deposit/withdraw toggle and amount | 2/4 (50%) | 4/4 (100%) | 4/4 (100%) | +50 pp | +50 pp | 0 pp |
+| Vault rows (/pools) | 0/3 (0%) | 3/3 (100%) | 3/3 (100%) | +100 pp | +100 pp | 0 pp |
 | Strategy tooltips | 0/4 (0%) | 3/4 (75%) | 3/4 (75%) | +75 pp | +75 pp | 0 pp |
-| Markets view switch and pagination | 1/5 (20%) | 4/5 (80%) | 4/5 (80%) | +60 pp | +60 pp | 0 pp |
+| Markets view switch and pagination | 1/5 (20%) | 5/5 (100%) | 5/5 (100%) | +80 pp | +80 pp | 0 pp |
 | Support page FAQ | not built | 7/7 (100%) | 6/7 (85.7%) | n/a | n/a | -14.3 pp |
 | Mobile nav menu | not built | 5/5 (100%) | 5/5 (100%) | n/a | n/a | 0 pp |
 

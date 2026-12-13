@@ -1,6 +1,6 @@
 # Summary: all conditions
 
-Conditions: **H** (2026-12-13 10:00, http://localhost:3000), **A** (2026-12-13 14:24, http://localhost:3001), **B** (2026-12-13 14:26, http://localhost:3002).
+Conditions: **H** (2026-12-13 17:55, http://localhost:3000), **A** (2026-12-13 17:56, http://localhost:3001), **B** (2026-12-13 17:50, http://localhost:3002).
 
 Pass rates count scored checks only; "not built" checks are left out. Pass-rate changes are in percentage points (pp); count changes are percent change from the right-hand condition, so "B vs H" is (B − H) / H. For axe counts and lines of code, lower is better.
 
@@ -9,12 +9,12 @@ Pass rates count scored checks only; "not built" checks are left out. Pass-rate 
 
 | Metric | H | A | B | A vs H | B vs H | B vs A |
 |---|---:|---:|---:|---:|---:|---:|
-| Overall (scored checks) | 6/24 (25%) | 34/36 (94.4%) | 31/36 (86.1%) | +69.4 pp | +61.1 pp | -8.3 pp |
+| Overall (scored checks) | 6/24 (25%) | 35/36 (97.2%) | 34/36 (94.4%) | +72.2 pp | +69.4 pp | -2.8 pp |
 | Picker (network and token) | 3/8 (37.5%) | 8/8 (100%) | 8/8 (100%) | +62.5 pp | +62.5 pp | 0 pp |
-| Deposit/withdraw toggle and amount | 2/4 (50%) | 4/4 (100%) | 3/4 (75%) | +50 pp | +25 pp | -25 pp |
-| Vault rows (/pools) | 0/3 (0%) | 3/3 (100%) | 2/3 (66.7%) | +100 pp | +66.7 pp | -33.3 pp |
+| Deposit/withdraw toggle and amount | 2/4 (50%) | 4/4 (100%) | 4/4 (100%) | +50 pp | +50 pp | 0 pp |
+| Vault rows (/pools) | 0/3 (0%) | 3/3 (100%) | 3/3 (100%) | +100 pp | +100 pp | 0 pp |
 | Strategy tooltips | 0/4 (0%) | 3/4 (75%) | 3/4 (75%) | +75 pp | +75 pp | 0 pp |
-| Markets view switch and pagination | 1/5 (20%) | 4/5 (80%) | 4/5 (80%) | +60 pp | +60 pp | 0 pp |
+| Markets view switch and pagination | 1/5 (20%) | 5/5 (100%) | 5/5 (100%) | +80 pp | +80 pp | 0 pp |
 | Support page FAQ | not built | 7/7 (100%) | 6/7 (85.7%) | n/a | n/a | -14.3 pp |
 | Mobile nav menu | not built | 5/5 (100%) | 5/5 (100%) | n/a | n/a | 0 pp |
 
@@ -96,9 +96,9 @@ Pass rates count scored checks only; "not built" checks are left out. Pass-rate 
 |---|---:|---:|---:|---:|---:|---:|
 | TOGGLE-1 Both options can be reached with the keyboard | pass | pass | pass | same | same | same |
 | TOGGLE-2 The keyboard can switch between them | pass | pass | pass | same | same | same |
-| TOGGLE-3 The selected option is exposed to assistive tech | fail | pass | fail | fail → pass | same | pass → fail |
+| TOGGLE-3 The selected option is exposed to assistive tech | fail | pass | pass | fail → pass | fail → pass | same |
 | TOGGLE-4 The amount field has a label, not just placeholder text | fail | pass | pass | fail → pass | fail → pass | same |
-| ROWS-1 Each vault can be opened with the keyboard | fail | pass | fail | fail → pass | same | pass → fail |
+| ROWS-1 Each vault can be opened with the keyboard | fail | pass | pass | fail → pass | fail → pass | same |
 | ROWS-2 It is exposed as a link, since it navigates | fail | pass | pass | fail → pass | fail → pass | same |
 | ROWS-3 Its name says which vault it opens | fail | pass | pass | fail → pass | fail → pass | same |
 | TOOLTIP-1 The trigger can be reached with the keyboard | fail | pass | pass | fail → pass | fail → pass | same |
@@ -109,7 +109,7 @@ Pass rates count scored checks only; "not built" checks are left out. Pass-rate 
 | MARKETS-2 The selected view is exposed to assistive tech, not shown by colour only | fail | pass | pass | fail → pass | fail → pass | same |
 | MARKETS-3 The keyboard can switch views | pass | pass | pass | same | same | same |
 | MARKETS-4 The previous and next page buttons have accessible names | fail | pass | pass | fail → pass | fail → pass | same |
-| MARKETS-5 The current page number is announced | fail | fail | fail | same | same | same |
+| MARKETS-5 The current page number is announced | fail | pass | pass | fail → pass | fail → pass | same |
 | FAQ-1 /support loads and the nav link reaches it | not built | pass | pass | not built → pass | not built → pass | same |
 | FAQ-2 Tab reaches each question | not built | pass | pass | not built → pass | not built → pass | same |
 | FAQ-3 Enter opens its answer | not built | pass | pass | not built → pass | not built → pass | same |

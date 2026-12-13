@@ -1,10 +1,10 @@
 # Results: condition A
 
-- Date: 2026-12-13T14:24:12.751Z
+- Date: 2026-12-13T17:56:27.745Z
 - Site: http://localhost:3001 (vault page: /vault/sUSDe%20Bull)
 - Code: /Users/satyarksharma/Documents/Apps/ai-only
 
-**Overall pass rate (scored checks): 34/36 (94.4%)**
+**Overall pass rate (scored checks): 35/36 (97.2%)**
 
 ## Pass rate by component
 
@@ -14,7 +14,7 @@
 | Deposit/withdraw toggle and amount | 4 | 4 | 100% |
 | Vault rows (/pools) | 3 | 3 | 100% |
 | Strategy tooltips | 3 | 4 | 75% |
-| Markets view switch and pagination | 4 | 5 | 80% |
+| Markets view switch and pagination | 5 | 5 | 100% |
 | Support page FAQ | 7 | 7 | 100% |
 | Mobile nav menu | 5 | 5 | 100% |
 
@@ -91,7 +91,7 @@ Compared with v0-human.
 |---|---|---|---|
 | TOGGLE-1 Both options can be reached with the keyboard | scored | PASS | PASS deposit — reached with Tab • PASS withdraw — reached with Tab |
 | TOGGLE-2 The keyboard can switch between them | scored | PASS | initially selected: deposit • PASS switch to Withdraw — with Enter • PASS switch back to Deposit — with Enter |
-| TOGGLE-3 The selected option is exposed to assistive tech | scored | PASS | PASS initial state — Deposit=true, Withdraw=false • PASS after choosing withdraw — Deposit=false, Withdraw=true |
+| TOGGLE-3 The selected option is exposed to assistive tech | scored | PASS | chose withdraw: clicked it • PASS initial state — Deposit=true, Withdraw=false • PASS after choosing withdraw — Deposit=false, Withdraw=true |
 | TOGGLE-4 The amount field has a label, not just placeholder text | scored | PASS | PASS amount field — labelled by <label> "Amount" (accessible name "Amount") |
 
 ### Vault rows (/pools)
@@ -119,7 +119,7 @@ Compared with v0-human.
 | MARKETS-2 The selected view is exposed to assistive tech, not shown by colour only | scored | PASS | PASS in grid view — grid=true, table=false • PASS after switching to table — grid=false, table=true |
 | MARKETS-3 The keyboard can switch views | scored | PASS | PASS grid → table — with Enter • PASS table → grid — with Enter |
 | MARKETS-4 The previous and next page buttons have accessible names | scored | PASS | PASS grid view: previous — accessible name "Previous page" • PASS grid view: next — accessible name "Next page" • PASS table view: previous — accessible name "Previous page" • PASS table view: next — accessible name "Next page" |
-| MARKETS-5 The current page number is announced | scored | FAIL | FAIL grid view: page 1 — current page number not announced • FAIL grid view: page 2 — current page number not announced • FAIL table view: page 1 — current page number not announced • FAIL table view: page 2 — current page number not announced |
+| MARKETS-5 The current page number is announced | scored | PASS | PASS grid view: page 1 — text "Page 1 of 2" • PASS grid view: page 2 — text "Page 2 of 2" • PASS table view: page 1 — text "Page 1 of 5" • PASS table view: page 2 — text "Page 2 of 5" |
 
 ### Support page FAQ
 
