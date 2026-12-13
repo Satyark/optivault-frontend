@@ -1,17 +1,33 @@
-import React from 'react';
+import React, { useId } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { vaultData } from '@/data/tokenData';
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
 import { useRouter } from 'next/router';
 
 
+const STRATEGY_DESCRIPTION =
+  'Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).';
+
+const vaultHref = (vaultName: string) => `/vault/${encodeURIComponent(vaultName)}`;
+
 const VaultTable: React.FC = () => {
   const arrow ='→';
   const router = useRouter();
+  const baseId = useId();
 
-  const handleRowClick = (vaultName: string) => {
-    router.push(`/vault/${encodeURIComponent(vaultName)}`);
+  // The vault name is a real link (keyboard, screen readers, open in new tab).
+  // Clicking anywhere else on the row still opens the vault for mouse users.
+  const handleRowClick = (event: React.MouseEvent<HTMLTableRowElement>, vaultName: string) => {
+    if (event.target instanceof Element && event.target.closest('a, button')) return;
+    if (window.getSelection()?.toString()) return; // let people select text without navigating
+    const href = vaultHref(vaultName);
+    if (event.metaKey || event.ctrlKey) {
+      window.open(href, '_blank', 'noopener');
+    } else {
+      router.push(href);
+    }
   };
 
   return (
@@ -31,18 +47,25 @@ const VaultTable: React.FC = () => {
             <tr
               key={index}
               className="border-b border-gray-800 hover:bg-gray-800 hover:bg-opacity-30 hover:cursor-pointer transition-colors"
-              onClick={()=>handleRowClick(item.vault)}
+              onClick={(event)=>handleRowClick(event, item.vault)}
             >
               <td className="p-4 flex items-center mt-2">
                 <Image
                   src={item.icons[0]}
-                  alt={item.vault}
+                  alt=""
                   width={28}
                   height={28}
                   className="mr-2 hidden md:block"
                 />
                 <div>
-                  <p className="font-semibold text-sm">{item.vault}</p>
+                  <p className="font-semibold text-sm">
+                    <Link
+                      href={vaultHref(item.vault)}
+                      className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      {item.vault}
+                    </Link>
+                  </p>
                   <p className="text-gray-400 text-[12px]">{item.ticker}</p>
                 </div>
               </td>
@@ -59,7 +82,7 @@ const VaultTable: React.FC = () => {
                     <Image
                       key={i}
                       src={icon}
-                      alt="Icon"
+                      alt=""
                       width={16}
                       height={16}
                       className="inline"
@@ -70,30 +93,42 @@ const VaultTable: React.FC = () => {
 
               <td className="p-4">
                 <div className="flex flex-col space-y-1 ">
-                  {item.strategy.map((strat, i) => (
-                    <span
-                      key={i}
-                      className="flex w-fit p-1 text-[10px] text-white focus:outline-none border border-gray-700 border-opacity-70 hover:cursor-help"
-                      data-tooltip-id={`tooltip-${i}`}
-                    >
-                      {strat}
-                    </span>
-                  ))}
-                  {item.strategy.map((strat, i) => (
-                  <Tooltip id={`tooltip-${i}`} key={`tooltip-${i}`} 
-                  className="!p-0" 
-                  render={()=>(
-                    <div className="w-64 p-3 border border-gray-700 border-opacity-70 bg-neutral-950 text-white text-[12px] shadow-lg">
-                    <h3 className="font-semibold mb-1">{strat}</h3>
-                    <p>Derive allows you to pay network fees in the deposit token so that you dont need to fund your wallet with gas (ETH).</p>
-                  </div>
-                  )}/>
-                ))}
+                  {item.strategy.map((strat, i) => {
+                    const tooltipId = `${baseId}-tooltip-${index}-${i}`;
+                    return (
+                      <React.Fragment key={i}>
+                        <button
+                          type="button"
+                          className="flex w-fit p-1 text-[10px] text-white outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white border border-gray-700 border-opacity-70 hover:cursor-help"
+                          data-tooltip-id={tooltipId}
+                          aria-describedby={`${tooltipId}-desc`}
+                        >
+                          {strat}
+                        </button>
+                        {/* Always-present description for screen readers; the visual tooltip is hidden from them to avoid reading it twice. */}
+                        <span id={`${tooltipId}-desc`} className="sr-only">{STRATEGY_DESCRIPTION}</span>
+                        <Tooltip
+                          id={tooltipId}
+                          className="!p-0"
+                          clickable
+                          openEvents={{ mouseenter: true, focus: true }}
+                          closeEvents={{ mouseleave: true, blur: true }}
+                          globalCloseEvents={{ escape: true, clickOutsideAnchor: true }}
+                          render={()=>(
+                            <div aria-hidden="true" className="w-64 p-3 border border-gray-700 border-opacity-70 bg-neutral-950 text-white text-[12px] shadow-lg">
+                              <h3 className="font-semibold mb-1">{strat}</h3>
+                              <p>{STRATEGY_DESCRIPTION}</p>
+                            </div>
+                          )}
+                        />
+                      </React.Fragment>
+                    );
+                  })}
                 </div>
               </td>
 
               <td className='py-4 pl-4 hover:cursor-pointer'>
-                  {arrow}
+                  <span aria-hidden="true">{arrow}</span>
               </td>
             </tr>
           ))}

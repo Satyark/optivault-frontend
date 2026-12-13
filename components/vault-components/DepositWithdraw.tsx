@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useId, useState } from 'react'
 import clsx from 'clsx';
 import Dropdown from '../Dropdown'
 import { chains } from '@/data/tokenData'
@@ -13,60 +13,42 @@ interface DepositWithdrawProps {
 
 const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
   const { isConnected } = useAccount();
-  const [depBtnColor, setDepBtnColor] = useState('text-black');
-  const [withBtnColor, setWithBtnColor] = useState('text-white');
-  const [depBg, setDepBg] = useState('bg-white');
-  const [withBg, setWithBg] = useState('');
+  const [mode, setMode] = useState<'deposit' | 'withdraw'>('deposit');
   const { dropDownStateNetwork, setDropDownStateNetwork } = useTokenStore();
+  const baseId = useId();
+  const networkLabelId = `${baseId}-network-label`;
+  const amountId = `${baseId}-amount`;
 
-  const depBtnClick = () => {
-    setDepBtnColor('text-black');
-    setDepBg('bg-white');
-    setWithBtnColor('text-white');
-    setWithBg('');
-  };
-
-  const withBtnClick = () => {
-    setWithBtnColor('text-black');
-    setWithBg('bg-white');
-    setDepBtnColor('text-white');
-    setDepBg('');
-  };
+  const toggleClass = (active: boolean) =>
+    clsx(
+      'text-[16px]',
+      'border',
+      'border-gray-700',
+      'border-opacity-70',
+      'hover:border-white',
+      'hover:cursor-pointer',
+      'p-2',
+      active ? 'text-black bg-white' : 'text-white',
+    );
 
   return (
     <div className="flex md:w-2/3 md:pr-[70px] flex-col border-t md:border-none border-gray-700">
       <div className="px-6 md:px-[30px] md:border-r md:border-b border-gray-700 border-opacity-70 xs:mr-4 md:mr-10 py-2 md:py-10">
         <div className="flex mt-4 justify-between">
-          <div>
+          <div role="group" aria-label="Transaction type">
             <button
-              className={clsx(
-                'text-[16px]',
-                'border',
-                'border-gray-700',
-                'border-opacity-70',
-                'hover:border-white',
-                'hover:cursor-pointer',
-                'p-2',
-                depBtnColor, // Dynamically setting the text color
-                depBg // Dynamically setting the background color
-              )}
-              onClick={depBtnClick}
+              type="button"
+              aria-pressed={mode === 'deposit'}
+              className={toggleClass(mode === 'deposit')}
+              onClick={() => setMode('deposit')}
             >
               Deposit
             </button>
             <button
-              className={clsx(
-                'text-[16px]',
-                'border',
-                'border-gray-700',
-                'border-opacity-70',
-                'hover:border-white',
-                'hover:cursor-pointer',
-                'p-2',
-                withBtnColor, // Dynamically setting the text color
-                withBg // Dynamically setting the background color
-              )}
-              onClick={withBtnClick}
+              type="button"
+              aria-pressed={mode === 'withdraw'}
+              className={toggleClass(mode === 'withdraw')}
+              onClick={() => setMode('withdraw')}
             >
               Withdraw
             </button>
@@ -77,8 +59,8 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
         </div>
 
         <span>
-          <p className="text-[14px] mt-6">Network</p>
-          <Dropdown chains={chains} isNetwork={true} value={dropDownStateNetwork} setValue={setDropDownStateNetwork} />
+          <p className="text-[14px] mt-6" id={networkLabelId}>Network</p>
+          <Dropdown chains={chains} isNetwork={true} value={dropDownStateNetwork} setValue={setDropDownStateNetwork} labelId={networkLabelId} />
           <span className="flex justify-start items-center gap-2">
             {chains.map((chain) => (
               <button
@@ -97,11 +79,17 @@ const DepositWithdraw: React.FC<DepositWithdrawProps> = ({ vaultName }) => {
 
         <span>
           <span className="flex justify-between items-center mt-6">
-            <p className="text-[14px]">Amount</p>
+            <label className="text-[14px]" htmlFor={amountId}>Amount</label>
           </span>
           <input
+            id={amountId}
+            name="amount"
             type="number"
-            className="appearance-none flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white focus:outline-none hover:border"
+            inputMode="decimal"
+            min={0}
+            step="any"
+            autoComplete="off"
+            className="appearance-none flex justify-between w-full mt-2 px-4 py-2 bg-gray-600 text-[16px] font-manrope text-white outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white hover:border"
             placeholder={vaultName ? "0 " + vaultName : "0 usdc"}
           />
         </span>
